@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import Link from '../components/Link';
-import { fetchPosts, formatDate } from '../lib/posts';
+import { fetchPosts, formatMonth } from '../lib/posts';
+import { Section, Row, Back } from '../components/Rows';
 import styles from '../components/Site.module.css';
 
 const Writing = () => {
@@ -12,30 +12,28 @@ const Writing = () => {
       .catch(() => setPosts([]));
   }, []);
 
+  if (posts === null) return null;
+
   return (
     <>
-      <section className={styles.section} aria-labelledby="writing-title">
-        <h1 id="writing-title" className={styles.sectionTitle}>Writing</h1>
-        {posts === null ? null : posts.length ? (
-          <ul className={styles.list}>
-            {posts.map((post) => (
-              <li key={post.slug} className={styles.post}>
-                <Link to={`/writing/${post.slug}`} className={styles.postLink}>
-                  {post.title}
-                  {post.draft && <span className={styles.draftBadge}>Draft</span>}
-                </Link>
-                <span className={styles.date}>{formatDate(post.date)}</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p style={{ margin: 0 }}>New writing is on the way.</p>
-        )}
-      </section>
-
-      <div className={styles.pageFoot}>
-        <Link to="/" className={styles.muted}>← Back</Link>
+      <div className={styles.work}>
+        <Section label="Writing" as="h1">
+          {posts.length ? (
+            posts.map((post) => (
+              <Row
+                key={post.slug}
+                name={post.title}
+                to={`/writing/${post.slug}`}
+                when={formatMonth(post.date)}
+                badge={post.draft && <span className={styles.draftBadge}>Draft</span>}
+              />
+            ))
+          ) : (
+            <Row name={<span className={styles.note}>New writing is on the way.</span>} />
+          )}
+        </Section>
       </div>
+      <Back i={3} />
     </>
   );
 };

@@ -24,10 +24,7 @@ Each page reads from a simple list you can edit directly:
 | Page | File |
 | --- | --- |
 | Bookshelf | `src/data/books.js` |
-| Quotes | `src/data/quotes.js` |
-| Trails | `src/data/trails.js` |
-| Places | `src/data/places.js` |
-| Photos | `src/data/photos.js` (put images in `public/photos/`) |
+| Travel | `src/data/travel.js` |
 
 ## Running the site locally
 

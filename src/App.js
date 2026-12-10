@@ -4,20 +4,14 @@ import Home from './pages/Home';
 import Writing from './pages/Writing';
 import Post from './pages/Post';
 import Bookshelf from './pages/Bookshelf';
-import Quotes from './pages/Quotes';
-import Trails from './pages/Trails';
-import Places from './pages/Places';
-import Photos from './pages/Photos';
+import Travel from './pages/Travel';
 import { NavigateContext } from './components/Link';
 
 const routes = {
   '/': { page: Home, title: 'Rohit Bommisetti' },
   '/writing': { page: Writing, title: 'Writing — Rohit Bommisetti' },
   '/bookshelf': { page: Bookshelf, title: 'Bookshelf — Rohit Bommisetti' },
-  '/quotes': { page: Quotes, title: 'Quotes — Rohit Bommisetti' },
-  '/trails': { page: Trails, title: 'Trails — Rohit Bommisetti' },
-  '/places': { page: Places, title: 'Places in Philadelphia — Rohit Bommisetti' },
-  '/photos': { page: Photos, title: 'Photos — Rohit Bommisetti' },
+  '/travel': { page: Travel, title: 'Travel — Rohit Bommisetti' },
 };
 
 const normalize = (path) => path.replace(/\/+$/, '') || '/';
@@ -55,7 +49,7 @@ function App() {
   const Page = route.page;
   return (
     <NavigateContext.Provider value={navigate}>
-      <Layout>
+      <Layout home={route.page === Home}>
         <Page {...route.props} />
       </Layout>
     </NavigateContext.Provider>

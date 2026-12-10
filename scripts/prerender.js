@@ -51,10 +51,7 @@ const fromUsDate = (value) => {
 
 const profile = loadData('profile').default;
 const { default: books, lastUpdated: booksUpdated } = loadData('books');
-const quotes = loadData('quotes').default;
-const trails = loadData('trails').default;
-const places = loadData('places').default;
-const photos = loadData('photos').default;
+const travel = loadData('travel').default;
 const posts = lib.listPosts().filter((post) => !post.draft);
 
 const person = {
@@ -85,7 +82,7 @@ const bioHtml = profile.bio
     `<p>${paragraph.map((piece) => (typeof piece === 'string' ? esc(piece) : `<a href="${esc(piece.href)}">${esc(piece.text)}</a>`)).join('')}</p>`
   )
   .join('\n');
-const nav = ['Writing', 'Bookshelf', 'Quotes', 'Trails', 'Places', 'Photos'];
+const nav = ['Writing', 'Bookshelf', 'Travel'];
 const back = (href = '/', label = '← Back') => `<p class="pre-muted"><a href="${href}">${label}</a></p>`;
 
 const pages = [
@@ -120,45 +117,14 @@ const pages = [
     priority: '0.8',
   },
   {
-    route: '/quotes',
-    title: `Quotes — ${profile.name}`,
-    lastmod: dataDate('quotes'),
-    description: `Quotes ${profile.name} returns to, from ${listOf(quotes.map((q) => q.author))} and others.`,
-    body: `<h1>Quotes</h1>\n${quotes
-      .map((q) => `<blockquote><p>“${esc(q.text)}”</p><footer>${esc(q.author)}${q.source ? `, <cite>${esc(q.source)}</cite>` : ''}</footer></blockquote>`)
+    route: '/travel',
+    title: `Travel — ${profile.name}`,
+    lastmod: dataDate('travel'),
+    description: `Places ${profile.name} has traveled, including ${listOf(travel.flatMap((g) => g.trips.map((t) => t.place)))}.`,
+    body: `<h1>Travel</h1>\n${travel
+      .map((g) => `<h2>${esc(g.year)}</h2><ul>${g.trips.map((t) => `<li><strong>${esc(t.place)}</strong>, ${esc(t.where)}${t.when ? ` (${esc(t.when)})` : ''}${t.note ? ` — ${esc(t.note)}` : ''}</li>`).join('')}</ul>`)
       .join('\n')}\n${back()}`,
     priority: '0.7',
-  },
-  {
-    route: '/trails',
-    title: `Trails — ${profile.name}`,
-    lastmod: dataDate('trails'),
-    description: `Runs, hikes and ocean swims by ${profile.name}, including ${listOf(trails.map((t) => t.name))}.`,
-    body: `<h1>Trails</h1>\n<ul>${trails
-      .map((t) => `<li><strong>${esc(t.name)}</strong> (${esc(t.type)}) — ${esc(t.place)}, ${esc(t.distance)}.${t.note ? ` ${esc(t.note)}` : ''}</li>`)
-      .join('')}</ul>\n${back()}`,
-    priority: '0.7',
-  },
-  {
-    route: '/places',
-    title: `Places in Philadelphia — ${profile.name}`,
-    lastmod: dataDate('places'),
-    description: `${profile.name}’s favorite places in Philadelphia, including ${listOf(places.flatMap((g) => g.items.map((i) => i.name)))}.`,
-    body: `<h1>Places in Philadelphia</h1>\n${places
-      .map((g) => `<h2>${esc(g.category)}</h2><ul>${g.items.map((i) => `<li><strong>${esc(i.name)}</strong> — ${esc(i.area)}. ${esc(i.note)}</li>`).join('')}</ul>`)
-      .join('\n')}\n${back()}`,
-    priority: '0.7',
-  },
-  {
-    route: '/photos',
-    title: `Photos — ${profile.name}`,
-    lastmod: dataDate('photos'),
-    description: `Photos by ${profile.name}: trails, coastlines and places along the way.`,
-    images: photos.map((p) => ({ src: p.src, caption: p.caption })),
-    body: `<h1>Photos</h1>\n${photos
-      .map((p) => `<figure><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" width="1200" height="800"><figcaption>${esc(p.caption)}</figcaption></figure>`)
-      .join('\n')}\n${back()}`,
-    priority: '0.6',
   },
 ];
 

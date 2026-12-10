@@ -12,6 +12,12 @@ export const formatDate = (iso) => {
     : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 };
 
+export const formatMonth = (iso) => {
+  if (!iso) return '';
+  const date = new Date(`${iso}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+};
+
 const parseValue = (raw) => {
   const value = raw.trim();
   if (value === 'true') return true;

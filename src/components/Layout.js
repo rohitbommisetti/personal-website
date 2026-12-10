@@ -14,7 +14,7 @@ const formatTime = () =>
     hour12: false,
   });
 
-const Layout = ({ children }) => {
+const Layout = ({ home, children }) => {
   const [time, setTime] = useState(formatTime);
   const [season] = useState(currentSeason);
 
@@ -26,25 +26,24 @@ const Layout = ({ children }) => {
   return (
     <div className={styles.page}>
       <main className={styles.main}>
-        <header className={styles.header}>
-          <Link to="/" className={styles.name}>Rohit Bommisetti</Link>
-          <nav aria-label="Elsewhere" className={styles.social}>
-            <a href="https://twitter.com/rohitbommisetti">X</a>
-            <a href="https://www.linkedin.com/in/rohitbommisetti">LinkedIn</a>
+        <header className={`${styles.header} ${styles.in}`} style={{ '--i': 0 }}>
+          {home ? (
+            <h1 className={styles.name}>Rohit Bommisetti</h1>
+          ) : (
+            <Link to="/" className={styles.name}>Rohit Bommisetti</Link>
+          )}
+          <span className={styles.headRight}>
+            <span>
+              Philadelphia{season && <span className={styles.seasonLabel}> · {season.label}</span>}
+            </span>
+            <span className={styles.time}>{time}</span>
             <ThemeToggle />
-          </nav>
+          </span>
         </header>
         {children}
       </main>
 
       {season && <Seasonal season={season.id} />}
-      <footer className={styles.footer}>
-        <span>
-          Philadelphia
-          {season && <span className={styles.seasonLabel}> · {season.label}</span>}
-        </span>
-        <span className={styles.time}>{time}</span>
-      </footer>
     </div>
   );
 };

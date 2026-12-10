@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import Link from '../components/Link';
 import { fetchPost, formatDate } from '../lib/posts';
+import { PageHead, Back } from '../components/Rows';
 import styles from '../components/Site.module.css';
 
 const Post = ({ slug }) => {
@@ -22,24 +22,25 @@ const Post = ({ slug }) => {
   return (
     <>
       {post ? (
-        <article className={styles.section}>
-          <header className={styles.postHeader}>
-            <h1 className={styles.postTitle}>
-              {post.title}
-              {post.draft && <span className={styles.draftBadge}>Draft</span>}
-            </h1>
-            <span className={styles.date}>{formatDate(post.date)}</span>
-          </header>
-          {post.cover && <img className={styles.cover} src={post.cover} alt="" />}
-          <div className={styles.prose} dangerouslySetInnerHTML={{ __html: post.html }} />
+        <article>
+          <PageHead
+            title={
+              <>
+                {post.title}
+                {post.draft && <span className={styles.draftBadge}>Draft</span>}
+              </>
+            }
+            aside={formatDate(post.date)}
+          />
+          <div className={styles.in} style={{ '--i': 2 }}>
+            {post.cover && <img className={styles.cover} src={post.cover} alt="" />}
+            <div className={styles.prose} dangerouslySetInnerHTML={{ __html: post.html }} />
+          </div>
         </article>
       ) : (
-        <p style={{ margin: 0 }}>This post doesn't exist.</p>
+        <PageHead title="This post doesn't exist." />
       )}
-
-      <div className={styles.pageFoot}>
-        <Link to="/writing" className={styles.muted}>← Writing</Link>
-      </div>
+      <Back to="/writing" label="← Writing" i={3} />
     </>
   );
 };

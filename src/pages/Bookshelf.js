@@ -1,26 +1,18 @@
 import React from 'react';
-import Link from '../components/Link';
 import books, { lastUpdated } from '../data/books';
+import { Section, Row, Back } from '../components/Rows';
 import styles from '../components/Site.module.css';
 
 const Bookshelf = () => (
   <>
-    <section className={styles.section} aria-labelledby="bookshelf-title">
-      <h1 id="bookshelf-title" className={styles.sectionTitle}>Bookshelf</h1>
-      <ul className={styles.list}>
+    <div className={styles.work}>
+      <Section label="Bookshelf" as="h1">
         {books.map((book) => (
-          <li key={book.title} className={styles.book}>
-            <span>{book.title}</span>
-            <span className={styles.author}>{book.author}</span>
-          </li>
+          <Row key={book.title} name={book.title} note={book.author} />
         ))}
-      </ul>
-    </section>
-
-    <div className={styles.pageFoot}>
-      <Link to="/" className={styles.muted}>← Back</Link>
-      <span>Last updated {lastUpdated}</span>
+      </Section>
     </div>
+    <Back i={3} aside={`Last updated ${lastUpdated}`} />
   </>
 );
 
