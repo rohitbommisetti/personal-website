@@ -1,16 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import profile from '../data/profile';
 import books from '../data/books';
-import travel from '../data/travel';
 import { fetchPosts, formatMonth } from '../lib/posts';
 import { Section, Row } from '../components/Rows';
 import styles from '../components/Site.module.css';
 
-const tripCount = travel.reduce((n, group) => n + group.trips.length, 0);
-
 const pages = [
   { name: 'Bookshelf', to: '/bookshelf', note: 'books I recommend', when: `${books.length}` },
-  { name: 'Travel', to: '/travel', note: 'places I’ve been', when: `${tripCount}` },
 ];
 
 const Draft = () => <span className={styles.draftBadge}>Draft</span>;

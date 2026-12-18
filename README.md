@@ -24,7 +24,6 @@ Each page reads from a simple list you can edit directly:
 | Page | File |
 | --- | --- |
 | Bookshelf | `src/data/books.js` |
-| Travel | `src/data/travel.js` |
 
 ## Running the site locally
 

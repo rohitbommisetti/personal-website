@@ -4,14 +4,12 @@ import Home from './pages/Home';
 import Writing from './pages/Writing';
 import Post from './pages/Post';
 import Bookshelf from './pages/Bookshelf';
-import Travel from './pages/Travel';
 import { NavigateContext } from './components/Link';
 
 const routes = {
   '/': { page: Home, title: 'Rohit Bommisetti' },
   '/writing': { page: Writing, title: 'Writing — Rohit Bommisetti' },
   '/bookshelf': { page: Bookshelf, title: 'Bookshelf — Rohit Bommisetti' },
-  '/travel': { page: Travel, title: 'Travel — Rohit Bommisetti' },
 };
 
 const normalize = (path) => path.replace(/\/+$/, '') || '/';

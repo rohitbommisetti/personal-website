@@ -51,7 +51,6 @@ const fromUsDate = (value) => {
 
 const profile = loadData('profile').default;
 const { default: books, lastUpdated: booksUpdated } = loadData('books');
-const travel = loadData('travel').default;
 const posts = lib.listPosts().filter((post) => !post.draft);
 
 const person = {
@@ -82,7 +81,7 @@ const bioHtml = profile.bio
     `<p>${paragraph.map((piece) => (typeof piece === 'string' ? esc(piece) : `<a href="${esc(piece.href)}">${esc(piece.text)}</a>`)).join('')}</p>`
   )
   .join('\n');
-const nav = ['Writing', 'Bookshelf', 'Travel'];
+const nav = ['Writing', 'Bookshelf'];
 const back = (href = '/', label = '← Back') => `<p class="pre-muted"><a href="${href}">${label}</a></p>`;
 
 const pages = [
@@ -115,16 +114,6 @@ const pages = [
     lastmod: fromUsDate(booksUpdated),
     body: `<h1>Bookshelf</h1>\n<ul>${books.map((b) => `<li>${esc(b.title)} — ${esc(b.author)}</li>`).join('')}</ul>\n<p>Last updated ${esc(booksUpdated)}</p>\n${back()}`,
     priority: '0.8',
-  },
-  {
-    route: '/travel',
-    title: `Travel — ${profile.name}`,
-    lastmod: dataDate('travel'),
-    description: `Places ${profile.name} has traveled, including ${listOf(travel.flatMap((g) => g.trips.map((t) => t.place)))}.`,
-    body: `<h1>Travel</h1>\n${travel
-      .map((g) => `<h2>${esc(g.year)}</h2><ul>${g.trips.map((t) => `<li><strong>${esc(t.place)}</strong>, ${esc(t.where)}${t.when ? ` (${esc(t.when)})` : ''}${t.note ? ` — ${esc(t.note)}` : ''}</li>`).join('')}</ul>`)
-      .join('\n')}\n${back()}`,
-    priority: '0.7',
   },
 ];
 
