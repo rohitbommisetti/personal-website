@@ -34,7 +34,7 @@ const Layout = ({ home, children }) => {
           )}
           <span className={styles.headRight}>
             <span>
-              Philadelphia{season && <span className={styles.seasonLabel}> · {season.label}</span>}
+              Philadelphia
             </span>
             <span className={styles.time}>{time}</span>
             <ThemeToggle />

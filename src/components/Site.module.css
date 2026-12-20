@@ -385,10 +385,6 @@
   color: var(--dim);
 }
 
-.seasonLabel {
-  color: var(--ink);
-}
-
 @media (max-width: 560px) {
   .section {
     grid-template-columns: minmax(0, 1fr);
