@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "slug": "inspirit-ai-india-2019",
+    "title": "Teaching AI across India, summer 2019",
+    "date": "2026-01-15",
+    "summary": "The summer after high school, I flew to Delhi to teach an AI bootcamp with a group of Stanford grad students. Then Mumbai, then Bangalore.",
+    "cover": "/images/posts/inspirit-ai-india-2019/cover-taj-gate.jpg",
+    "draft": true
+  }
+]
