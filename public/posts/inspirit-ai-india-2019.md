@@ -3,7 +3,7 @@ title: "Teaching AI across India"
 date: "2026-01-15"
 summary: "The summer after high school, I flew to Delhi to teach an AI bootcamp with a group of Stanford grad students. Then Mumbai, then Bangalore."
 cover: "/images/posts/inspirit-ai-india-2019/cover-taj-gate.jpg"
-draft: false
+draft: true
 ---
 
 At 8:30 on a June morning in Gurugram, a classroom of high schoolers opened their laptops and I walked to the front of the room to explain how a neural network learns. A few weeks earlier, I had been finishing high school myself.
