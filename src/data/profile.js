@@ -9,12 +9,12 @@ const profile = {
   sameAs: ['https://twitter.com/rohitbommisetti', 'https://www.linkedin.com/in/rohitbommisetti'],
   // Shown in Google results for the home page.
   description:
-    'Rohit Bommisetti works at Renovus Capital, a private equity firm outside Philadelphia, where he’s focused on modernizing the service economy with AI.',
+    'Rohit Bommisetti works at Renovus Capital, a private equity firm outside Philadelphia, where he’s transforming the real economy with AI.',
   bio: [
     [
       'I work at ',
       { text: 'Renovus Capital', href: 'https://renovuscapital.com' },
-      ', where I’m focused on modernizing the service economy with AI.',
+      ', where I’m transforming the real economy with AI.',
     ],
     [
       'Before that, I worked on reducing oncology readmissions at Carnegie Mellon, built a student entrepreneurship community, and taught AI with a team from Stanford. I studied economics at the University of Pittsburgh.',
