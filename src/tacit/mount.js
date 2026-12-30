@@ -18,7 +18,7 @@ if (container.dataset.tacit === path) {
   // Development, or a path that wasn't prerendered.
   document.querySelectorAll('link[rel="icon"]').forEach((link) => link.remove());
   const icon = document.createElement('link');
-  Object.assign(icon, { rel: 'icon', type: 'image/svg+xml', href: '/tacit/icon.svg?v=3' });
+  Object.assign(icon, { rel: 'icon', type: 'image/svg+xml', href: '/tacit/icon.svg?v=4' });
   document.head.append(icon);
   createRoot(container).render(<TacitApp initialPath={path} />);
 }

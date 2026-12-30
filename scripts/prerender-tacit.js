@@ -63,7 +63,7 @@ const head = ({ route, description, type = 'website' }) => {
     '<meta name="theme-color" content="#fcfcfa">',
     // Before anything is drawn, so a dark page never flashes white. The same rule as lib/theme.js.
     `<script>try{var t=JSON.parse(localStorage.getItem('tacit:theme'))}catch(e){}if((t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#14161b'}</script>`,
-    '<link rel="icon" type="image/svg+xml" href="/tacit/icon.svg?v=3">',
+    '<link rel="icon" type="image/svg+xml" href="/tacit/icon.svg?v=4">',
     `<link rel="preload" href="${font('eb-garamond')}" as="font" type="font/woff2" crossorigin>`,
     `<link rel="preload" href="${font('schibsted-grotesk')}" as="font" type="font/woff2" crossorigin>`,
     `<link rel="stylesheet" href="${files['tacit.css']}">`,
