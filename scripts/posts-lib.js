@@ -55,6 +55,19 @@ const postPath = (slug) => {
   return path.join(POSTS_DIR, `${slug}.md`);
 };
 
+// Width and height from a JPEG's header, so the page can hold each photograph's place before it loads.
+const jpegSize = (src) => {
+  try {
+    const b = fs.readFileSync(path.join(ROOT, 'public', src));
+    for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2)) {
+      if (b[i] === 0xff && b[i + 1] >= 0xc0 && b[i + 1] <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    }
+  } catch (e) {
+    // Not a local JPEG: the page falls back to 4:3.
+  }
+  return undefined;
+};
+
 const listPosts = () => {
   if (!fs.existsSync(POSTS_DIR)) return [];
   return fs
@@ -62,7 +75,8 @@ const listPosts = () => {
     .filter((file) => file.endsWith('.md'))
     .map((file) => {
       const slug = file.replace(/\.md$/, '');
-      const { meta } = parse(fs.readFileSync(path.join(POSTS_DIR, file), 'utf8'));
+      const { meta, body } = parse(fs.readFileSync(path.join(POSTS_DIR, file), 'utf8'));
+      const images = [meta.cover, ...[...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1])].filter(Boolean);
       return {
         slug,
         title: meta.title || slug,
@@ -70,6 +84,8 @@ const listPosts = () => {
         summary: meta.summary || '',
         cover: meta.cover || '',
         draft: meta.draft === true,
+        minutes: Math.max(1, Math.round(body.split(/\s+/).length / 230)),
+        sizes: Object.fromEntries(images.map((src) => [src, jpegSize(src)]).filter(([, size]) => size)),
       };
     })
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));

@@ -1,64 +1,69 @@
 import React, { useEffect, useState } from 'react';
 import profile from '../data/profile';
 import books from '../data/books';
-import { fetchPosts, formatMonth } from '../lib/posts';
-import { Section, Row } from '../components/Rows';
+import { fetchPosts, readPosts } from '../lib/posts';
+import Link from '../components/Link';
+import { Posts } from '../components/Rows';
+import Shelf from '../components/Shelf';
 import styles from '../components/Site.module.css';
 
-const pages = [
-  { name: 'Bookshelf', to: '/bookshelf', note: 'books I recommend', when: `${books.length}` },
-];
+const formatTime = () =>
+  new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).toLowerCase();
 
-const Draft = () => <span className={styles.draftBadge}>Draft</span>;
+const Clock = () => {
+  const [time, setTime] = useState(formatTime);
+  useEffect(() => {
+    const timer = setInterval(() => setTime(formatTime()), 5000);
+    return () => clearInterval(timer);
+  }, []);
+  return <p className={styles.place}>{profile.location}, <span>{time}</span></p>;
+};
+
+let greeted = false; // the entrance plays once a visit, not every time you come home
 
 const Home = () => {
-  const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState(readPosts);
+  const [entering] = useState(!greeted);
 
   useEffect(() => {
-    fetchPosts()
-      .then(setPosts)
-      .catch(() => setPosts([]));
+    greeted = true;
+    fetchPosts().then(setPosts).catch(() => setPosts([]));
   }, []);
 
   return (
-    <>
-      <div className={`${styles.bio} ${styles.in}`} style={{ '--i': 1 }}>
-        {profile.bio.map((paragraph, i) => (
-          <p key={i}>
-            {paragraph.map((piece, j) =>
-              typeof piece === 'string' ? piece : <a key={j} href={piece.href}>{piece.text}</a>
-            )}
-          </p>
-        ))}
+    <div className={`${styles.home} ${entering ? styles.entering : ''}`}>
+      <div className={styles.cover}>
+        <h1>{profile.name}</h1>
+        <Clock />
+        <div className={styles.bio}>
+          {profile.bio.map((paragraph, i) => (
+            <p key={i}>
+              {paragraph.map((piece, j) => (typeof piece === 'string' ? piece : <a key={j} href={piece.href}>{piece.text}</a>))}
+            </p>
+          ))}
+        </div>
       </div>
 
-      <div className={styles.work}>
-        <Section label="Writing" to="/writing" i={2}>
-          {posts.length === 0 && <Row name={<span className={styles.note}>New writing is on the way.</span>} />}
-          {posts.slice(0, 4).map((post) => (
-            <Row
-              key={post.slug}
-              name={post.title}
-              to={`/writing/${post.slug}`}
-              when={formatMonth(post.date)}
-              badge={post.draft && <Draft />}
-            />
-          ))}
-          {posts.length > 4 && <Row name={<span className={styles.more}>All writing</span>} to="/writing" />}
-        </Section>
+      <div className={styles.page}>
+        <section>
+          <h2><Link to="/writing">Writing</Link></h2>
+          {posts && <Posts posts={posts.slice(0, 4)} />}
+        </section>
 
-        <Section label="Collections" i={3}>
-          {pages.map((page) => (
-            <Row key={page.to} {...page} />
-          ))}
-        </Section>
+        <section>
+          <h2><Link to="/bookshelf">Bookshelf</Link></h2>
+          <Link to="/bookshelf" className={styles.shelfLink} aria-label={`Bookshelf: ${books.length} books I recommend`}>
+            <Shelf />
+            <span className={styles.shelfNote}>{books.length} books I recommend</span>
+          </Link>
+        </section>
 
-        <Section label="Elsewhere" i={4}>
-          <Row name="X" note="@rohitbommisetti" href="https://twitter.com/rohitbommisetti" />
-          <Row name="LinkedIn" note="rohitbommisetti" href="https://www.linkedin.com/in/rohitbommisetti" />
-        </Section>
+        <nav className={styles.elsewhere} aria-label="Elsewhere">
+          <a href="https://twitter.com/rohitbommisetti" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.linkedin.com/in/rohitbommisetti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
       </div>
-    </>
+    </div>
   );
 };
 

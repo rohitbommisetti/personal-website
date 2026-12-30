@@ -5,6 +5,85 @@
     "date": "2026-01-15",
     "summary": "The summer after high school, I flew to Delhi to teach an AI bootcamp with a group of Stanford grad students. Then Mumbai, then Bangalore.",
     "cover": "/images/posts/inspirit-ai-india-2019/cover-taj-gate.jpg",
-    "draft": false
+    "draft": false,
+    "minutes": 8,
+    "sizes": {
+      "/images/posts/inspirit-ai-india-2019/cover-taj-gate.jpg": [
+        1800,
+        1013
+      ],
+      "/images/posts/inspirit-ai-india-2019/delhi-banner.jpg": [
+        1411,
+        1512
+      ],
+      "/images/posts/inspirit-ai-india-2019/delhi-classroom.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/delhi-courtyard.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/delhi-walk-to-class.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/delhi-walk-sehj.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/delhi-yellow-ties.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/delhi-dinner.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/delhi-sehj-birthday.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/taj-gate.jpg": [
+        1200,
+        1600
+      ],
+      "/images/posts/inspirit-ai-india-2019/taj-team.jpg": [
+        1600,
+        1202
+      ],
+      "/images/posts/inspirit-ai-india-2019/mumbai-rain.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/mumbai-gateway.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/mumbai-showcase.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/mumbai-team.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/bangalore-shri-sagar.jpg": [
+        1600,
+        1200
+      ],
+      "/images/posts/inspirit-ai-india-2019/bangalore-classroom.jpg": [
+        1024,
+        438
+      ],
+      "/images/posts/inspirit-ai-india-2019/chandrayaan-2.jpg": [
+        1600,
+        900
+      ],
+      "/images/posts/inspirit-ai-india-2019/taj-through-arch.jpg": [
+        1200,
+        1600
+      ]
+    }
   }
 ]

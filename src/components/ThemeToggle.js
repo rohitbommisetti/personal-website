@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import styles from './Site.module.css';
 
-const BG = { light: '#fdfdfc', dark: '#111110' };
+const BG = { light: '#fcfcfa', dark: '#14161b' };
 
 const readSaved = () => {
   try {
@@ -12,24 +12,15 @@ const readSaved = () => {
 };
 
 const apply = (theme) => {
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  root.classList.add('is-switching'); // every colour at once, not each at its own pace
+  root.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = BG[theme];
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-switching')));
 };
 
-const Sun = () => (
-  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-  </svg>
-);
-
-const Moon = () => (
-  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-  </svg>
-);
-
+// A disc, half inked.
 const ThemeToggle = () => {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
 
@@ -66,7 +57,10 @@ const ThemeToggle = () => {
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
     >
-      {theme === 'dark' ? <Sun /> : <Moon />}
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.25" />
+        <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5Z" />
+      </svg>
     </button>
   );
 };

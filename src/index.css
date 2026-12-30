@@ -1,26 +1,30 @@
-:root {
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --size: 14px;
-  --lead: 20px;
-  --weight: 460;
-  --track: -0.09px;
+@font-face { font-family: 'EB Garamond'; src: url('./tacit/fonts/eb-garamond.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'EB Garamond'; src: url('./tacit/fonts/eb-garamond-italic.woff2') format('woff2'); font-weight: 400 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('./tacit/fonts/schibsted-grotesk.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 
-  --bg: #fdfdfc;
-  --ink: #111111;
-  --dim: rgba(0, 0, 0, 0.42);
-  --rule: rgba(0, 0, 0, 0.13);
-  --rule-strong: rgba(0, 0, 0, 0.24);
-  --hover: rgba(0, 0, 0, 0.045);
+:root {
+  --bg: #fcfcfa;
+  --ink: #17181c;
+  --dim: #62646b;
+  --muted: #62646b;
+  --surface: #ffffff;
+  --wash: #f1f1ee;
+  --line: #cfcfca;
+  --outline: rgb(0 0 0 / 0.1);
+  --lift: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px rgb(0 0 0 / 0.04);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #111110;
-  --ink: #ededeb;
-  --dim: rgba(255, 255, 255, 0.45);
-  --rule: rgba(255, 255, 255, 0.12);
-  --rule-strong: rgba(255, 255, 255, 0.26);
-  --hover: rgba(255, 255, 255, 0.06);
+  --bg: #14161b;
+  --ink: #eeeeea;
+  --dim: #a2a5ae;
+  --muted: #a2a5ae;
+  --surface: #343944;
+  --wash: #22252d;
+  --line: #4a4f5b;
+  --outline: rgb(255 255 255 / 0.1);
+  --lift: 0 0 0 1px rgb(255 255 255 / 0.09);
   color-scheme: dark;
 }
 
@@ -31,13 +35,26 @@ body {
   background: var(--bg);
 }
 
+html {
+  scroll-padding-top: 88px;
+}
+
 body {
-  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(22, 104, 255, 0.18);
+  background: #17181c;
+  color: #fcfcfa;
+}
+[data-theme='dark'] ::selection {
+  background: #eeeeea;
+  color: #14161b;
+}
+
+.is-switching * {
+  transition: none !important;
 }

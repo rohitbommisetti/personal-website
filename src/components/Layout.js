@@ -5,44 +5,41 @@ import Seasonal from './Seasonal';
 import { currentSeason } from '../lib/seasons';
 import styles from './Site.module.css';
 
-const formatTime = () =>
-  new Date().toLocaleTimeString('en-US', {
-    timeZone: 'America/New_York',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
+const PAGES = [
+  ['/', 'Home'],
+  ['/writing', 'Writing'],
+  ['/bookshelf', 'Bookshelf'],
+];
 
-const Layout = ({ home, children }) => {
-  const [time, setTime] = useState(formatTime);
-  const [season] = useState(currentSeason);
-
+// The home page has the name in full, so the small one waits until that has scrolled away.
+const useOnCover = (home) => {
+  const [onCover, setOnCover] = useState(home);
   useEffect(() => {
-    const timer = setInterval(() => setTime(formatTime()), 1000);
-    return () => clearInterval(timer);
-  }, []);
+    const look = () => setOnCover(home && window.scrollY < 160);
+    look();
+    window.addEventListener('scroll', look, { passive: true });
+    return () => window.removeEventListener('scroll', look);
+  }, [home]);
+  return onCover;
+};
+
+const Layout = ({ at, home, children }) => {
+  const [season] = useState(currentSeason);
+  const onCover = useOnCover(home);
 
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <header className={`${styles.header} ${styles.in}`} style={{ '--i': 0 }}>
-          {home ? (
-            <h1 className={styles.name}>Rohit Bommisetti</h1>
-          ) : (
-            <Link to="/" className={styles.name}>Rohit Bommisetti</Link>
-          )}
-          <span className={styles.headRight}>
-            <span>
-              Philadelphia
-            </span>
-            <span className={styles.time}>{time}</span>
-            <ThemeToggle />
-          </span>
-        </header>
-        {children}
-      </main>
-
+    <div className={styles.site}>
+      <header className={`${styles.header} ${onCover ? styles.onCover : ''}`}>
+        <Link to="/" className={styles.name} tabIndex={onCover ? -1 : undefined} aria-hidden={onCover || undefined}>Rohit Bommisetti</Link>
+        <nav className={styles.segmented} aria-label="Pages" style={{ '--n': PAGES.length, '--at': at }}>
+          <span className={styles.pill} aria-hidden="true" />
+          {PAGES.map(([to, name], i) => (
+            <Link key={to} to={to} aria-current={i === at ? 'page' : undefined}>{name}</Link>
+          ))}
+        </nav>
+        <ThemeToggle />
+      </header>
+      <main>{children}</main>
       {season && <Seasonal season={season.id} />}
     </div>
   );

@@ -164,11 +164,11 @@ const template = fs.readFileSync(SHELL, 'utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('build/200.html is not the empty app shell; run npm run build.');
 
 const PRE_STYLE = `<style id="prerender-style">
-.pre{max-width:800px;margin:0 auto;box-sizing:border-box;padding:112px 64px 64px;font:14px/1.6 system-ui,Avenir,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-.pre a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.pre header{display:flex;justify-content:space-between;margin-bottom:32px}
-.pre header a{font-weight:600;font-size:16px;border:0}.pre h1{font-size:14px;font-weight:400;color:var(--muted)}.pre ul{padding:0;list-style:none}
-.pre img{max-width:100%;height:auto;border-radius:4px}.pre-muted,.pre time{color:var(--muted);font-size:12px}
-@media (max-width:768px){.pre{padding:64px 24px 48px}}</style>`;
+.pre{max-width:600px;margin:0 auto;padding:20px 24px 96px;font:17px/1.6 'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.pre a{color:var(--ink);text-decoration:underline 1px var(--line);text-underline-offset:.2em}.pre header{display:flex;justify-content:space-between;margin-bottom:96px}
+.pre header>a,.pre h1,.pre h2{font-family:'EB Garamond',Garamond,serif;font-weight:400;letter-spacing:-.015em}.pre header>a{font-size:22px;text-decoration:none}
+.pre h1{font-size:44px;line-height:1.1}.pre h2{font-size:34px;line-height:1.15}.pre ul{padding:0;list-style:none}
+.pre img{max-width:100%;height:auto;border-radius:10px}.pre-muted,.pre time{color:var(--dim);font-size:15px}</style>`;
 
 const headFor = (page) => {
   const url = page.route === '/' ? `${SITE}/` : `${SITE}${page.route}`;
