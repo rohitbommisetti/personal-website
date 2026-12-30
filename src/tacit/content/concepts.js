@@ -14,7 +14,7 @@ const concepts = [
   { id: 'inspirit', kind: 'experience', label: 'Inspirit AI', passages: ['background#india'] },
   { id: 'ai', kind: 'interest', label: 'Artificial intelligence', passages: ['intro#summer', 'intro#since'] },
   { id: 'moshi', kind: 'experience', label: 'MoSHI Lab', passages: ['project:moshi'] },
-  { id: 'life-sciences', kind: 'interest', label: 'Life sciences', passages: ['intro#interests', 'background#doctors', 'letter#problem'] },
+  { id: 'life-sciences', kind: 'interest', label: 'Life sciences', passages: ['intro#interests', 'background#doctors', 'letter#why'] },
   { id: 'colab', kind: 'experience', label: 'CoLab', passages: ['project:colab'] },
   { id: 'mindmaze', kind: 'experience', label: 'MindMaze', passages: ['project:mindmaze'] },
   { id: 'renovus', kind: 'experience', label: 'Renovus', passages: ['project:renovus'] },

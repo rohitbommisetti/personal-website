@@ -7,7 +7,7 @@ const projects = [
     where: 'Renovus Capital Partners',
     when: '2024–present',
     body: `
-{#renovus-1} I lead AI at [Renovus](https://renovuscapital.com), reporting to a founding partner. For four years running, the firm has been ranked [the best-performing small buyout firm in the world](comment:ranking). I defined its AI strategy and spearheaded adoption. My core thesis is that we should have a direct relationship with the labs, rather than use model wrappers.
+{#renovus-1} I lead AI at [Renovus](https://renovuscapital.com), reporting to a founding partner. For four years running, the firm has been ranked [the best-performing small buyout firm in the world](comment:ranking). I defined its AI strategy and spearheaded adoption.
 
 {#renovus-2} The strategy runs from where we invest to how each team changes the way it works, and I built much of what it called for: custom skills for deals, fund administration and portfolio monitoring, a contract reviewer now used on live deals, and the training that brought more than fifty colleagues along. The work now reaches past our own walls. I've advised the leadership of [two portfolio companies on AI strategies of their own](comment:companies), and I'm driving one of those programs from roadmap to rollout.
 `,

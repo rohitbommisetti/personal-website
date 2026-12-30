@@ -59,17 +59,11 @@ export const work = {
 export const letter = {
   heading: 'Why Tacit',
   body: `
-{#why} An investment takes five to seven years to show whether the person who made it was right. I've spent the past year teaching machines to do some of that person's work, and I keep running into the same wall: I can capture what an expert thinks long before anyone can tell me whether the expert was correct.
+{#why} I want to work on Tacit's strategic operations team because of one question: how can we find out sooner whether an expert is right? With a new drug, it can take ten years to know, and some patients don't have that long. You're building the evaluations that could shorten that wait.
 
-{#problem} Medicine has the same wall, built higher. Tacit describes drug discovery as “the world's most complex long-horizon task,” and it is building the evaluations and learning environments that could tell us sooner when the reasoning is good. I've worked on a small version of that problem, deciding when an AI's reading of a contract can be trusted. I'd like to work on the version where the answer matters to a patient.
-
-{#offer} What I know how to do is take something important that belongs to nobody and make it work. At Renovus, I made the case for AI, set the strategy, built the tools, trained the people, and carried it into the portfolio. On your strategic operations team, I'd do the same with whatever stands between your scientists and their work: find it, fix it, and own it until it stays fixed.
-
-{#experts} There's a part of this I'd especially like to take on. [LifeSciBench](https://openai.com/index/introducing-life-sci-bench/) drew on 173 scientists to write its tasks and 453 experts to review them. Behind a number like that is somebody getting hundreds of very busy people to do careful work by a certain date. I do a version of this every quarter, with the CFOs of more than forty companies, and I've come to enjoy it more than is probably normal.
+{#offer} Your scientists will do the hard part. I'd take care of whatever stands between them and their work. I'm good at taking something important that belongs to nobody and making it work. Every quarter, I get numbers on a deadline from the CFOs of more than forty companies, none of whom report to me, and I've come to enjoy it more than is probably normal.
 
 {#heart} Those are the sensible reasons. The truer one is that I care about this. My family moved to America for healthcare, and I've wanted to work on medicine ever since. I do my best work when I love the subject, and I love this one.
-
-{#next} I want to spend the next several years helping to build Tacit, among people who know far more biology than I do.
 `,
   signature: 'Rohit',
 };
