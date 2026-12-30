@@ -63,12 +63,6 @@ export const letter = {
 
 {#foothills} Tacit is working on a foundational problem in the life sciences which I believe is important, and worth contributing to. There are a few times in your life where you get the opportunity to stand at the foothills of the exponential of a technology completely changing a field. We are right there with biology.
 
-{#why} I want to work on Tacit's strategic operations team because of one question: how can we find out sooner whether an expert is right? With a new drug, it can take ten years to know, and some patients don't have that long. You're building the evaluations that could shorten that wait.
-
-{#offer} Your scientists will do the hard part. I'd take care of whatever stands between them and their work. I'm good at taking something important that belongs to nobody and making it work. Every quarter, I get numbers on a deadline from the CFOs of more than forty companies, none of whom report to me, and I've come to enjoy it more than is probably normal.
-
-{#heart} Those are the sensible reasons. The truer one is that I care about this. My family moved to America for healthcare, and I've wanted to work on medicine ever since. I do my best work when I love the subject, and I love this one.
-
 {#mission} Nicole & Anne: I'd love to contribute to your mission. There hasn't been a single day over the holidays where I stopped thinking about Tacit Labs. This website is an ode to that.
 
 {#arena} There are hard problems, and there are good problems. I believe Tacit is working on both. I've long wanted to come back to the arena and get back to building again.
