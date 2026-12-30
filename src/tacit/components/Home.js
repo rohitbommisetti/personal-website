@@ -49,7 +49,7 @@ const Home = ({ onCover }) => {
           <Link href={EXPLORE} onNavigate={() => switchTo('explore')}>Open the map <kbd>E</kbd></Link>
         </p>
         <p className="facts">
-          {site.author}, {site.date}. {site.place}.<br />
+          {site.aside}<br />
           {site.independence}
         </p>
       </header>

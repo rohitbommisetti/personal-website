@@ -8,7 +8,7 @@ const connections = [
   ['colab', 'renovus', 'Both experiences taught me how much of building something involves getting other people excited enough to build it with you.'],
   ['mindmaze', 'tacit', 'Working alongside neuroscientists made me curious about how expertise travels across an organization, and what gets lost on the way.'],
   ['india', 'ai', 'This is where the story started, in the summer of 2019.'],
-  ['rohit', 'tacit', 'Five letters each, two syllables, and the same last two letters. It isn’t the reason I’m interested, but it didn’t hurt.'],
+  ['rohit', 'tacit', 'I do my best work when I love the subject, and I love this one.'],
   ['rohit', 'india', 'The first decade of my life, and a good many of the questions since.'],
   ['rohit', 'writing', 'I write to find out what I think.'],
   ['india', 'inspirit', 'One summer, three cities: Delhi, Mumbai and Bangalore.'],

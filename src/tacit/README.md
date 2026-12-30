@@ -38,7 +38,7 @@ The portrait is `intro.portrait` in `content/site.js`. For the others, put the f
 
 `images/fern.png` is the picture on the title page: a curled fern in dots, spaced to fall on the paper's own dot grid. It's used as a mask, so only its shape matters and the page's ink colours it in either mode. `public/tacit/card.png` is the same picture in the dark colours, for link previews.
 
-Yellow highlighter (`--marker`) means one thing: this word is also on the map. Keep it for that. Green (`--reader`) is the reader's own. Bone (`--bone`) and the slate in the tab icon are from Tacit's own palette, and the spiral in the icon is their logo.
+Yellow highlighter (`--marker`) means one thing: this word is also on the map. Keep it for that. Green (`--reader`) is the reader's own. Bone (`--bone`) and the slate in the tab icon are from Tacit's own palette. The icon is the title page's fern, drawn solid so that it reads at 16 pixels.
 
 The site has a light and a dark mode (`lib/theme.js`). It follows the reader's device until they press the half-inked disc in the header. Dark mode uses the map's night colours everywhere, so take colours from the names at the top of `tacit.css` rather than writing them out.
 
