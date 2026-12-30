@@ -48,10 +48,7 @@ const Home = ({ onCover }) => {
           <Link href={`${HOME}#intro`}>Start reading</Link>
           <Link href={EXPLORE} onNavigate={() => switchTo('explore')}>Open the map <kbd>E</kbd></Link>
         </p>
-        <p className="facts">
-          {site.aside}<br />
-          {site.independence}
-        </p>
+        <p className="facts">{site.aside}</p>
       </header>
 
       <div className="page">

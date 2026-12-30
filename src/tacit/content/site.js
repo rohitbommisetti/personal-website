@@ -14,7 +14,6 @@ export const site = {
   subtitle: 'On intelligence, organizations, and finding my way back to building things.',
   author: 'Rohit Bommisetti',
   aside: 'Rohit and Tacit: five letters, two syllables, same ending. I rest my case.',
-  independence: 'Not affiliated with Tacit Labs.',
   description:
     'A personal publication by Rohit Bommisetti on artificial intelligence, the life sciences, and how people organize themselves to build difficult things.',
 };
