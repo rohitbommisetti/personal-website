@@ -81,6 +81,14 @@ test('changing the test changes the pass rate', () => {
   expect(screen.getByText('One of three, or 33%.')).toBeInTheDocument();
 });
 
+test('the résumé opens as a file, not as a page of the site', () => {
+  open('/tacit');
+  const [inBar] = screen.getAllByRole('link', { name: 'Résumé' });
+  expect(inBar).toHaveAttribute('href', '/tacit/rohit-bommisetti-resume.pdf');
+  expect(inBar).toHaveAttribute('target', '_blank');
+  expect(require('fs').existsSync('public/tacit/rohit-bommisetti-resume.pdf')).toBe(true);
+});
+
 test('links without an address are left out instead of left dead', () => {
   open('/tacit');
   document.querySelectorAll('a').forEach((a) => expect(a.getAttribute('href')).toMatch(/^(\/|https:|mailto:.+@|#content)/));

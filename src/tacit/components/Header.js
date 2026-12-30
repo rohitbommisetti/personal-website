@@ -1,4 +1,5 @@
 import React from 'react';
+import { contact } from '../content/site';
 import { EXPLORE, HOME } from '../lib/library';
 import Link from './Link';
 import Wordmark from './Wordmark';
@@ -10,6 +11,8 @@ export const SectionLinks = ({ className }) => (
     <Link href={`${HOME}#writing`}>Writing</Link>
     <Link href={`${HOME}#work`}>Work</Link>
     <Link href={`${HOME}#background`}>Background</Link>
+    {/* A file, so not a <Link>, which would look for a page of that name. */}
+    {contact.resume && <a href={contact.resume} target="_blank" rel="noreferrer">Résumé</a>}
   </nav>
 );
 

@@ -23,7 +23,7 @@ export const contact = {
   email: '', // TODO: add the address you want to publish
   linkedin: 'https://www.linkedin.com/in/rohitbommisetti',
   website: '/', // bommisetti.org
-  resume: '', // TODO: put the PDF in public/tacit/, then set this to '/tacit/<file name>.pdf'
+  resume: '/tacit/rohit-bommisetti-resume.pdf',
 };
 
 export const intro = {
