@@ -48,19 +48,6 @@ const projects = [
 `,
   },
   {
-    id: 'moshi',
-    title: 'Predicting who comes back to the hospital',
-    where: 'MoSHI Lab, University of Pittsburgh and Carnegie Mellon',
-    when: '2019–2020',
-    body: `
-{#moshi-1} Someone has pancreatic surgery, recovers, and is sent home. The hospital can no longer see how they're doing. Their phone and their Fitbit go on recording anyway, and at [[moshi|MoSHI Lab]] we wanted to know whether that record could tell us [who was about to be readmitted](comment:study). I still think it's a lovely idea, that the phone in your pocket might notice you were getting worse before anyone else did.
-
-{#moshi-2} My job was to turn those traces into something a model could learn from, one patient and one day at a time. The difficulty was in the gaps. A missing day might mean a flat battery. It might also mean the worst day of someone's month, spent in bed with the Fitbit on a nightstand, and the spreadsheet shows the same empty cell for both.
-
-{#moshi-3} Somebody has to decide how to treat that cell, and the decision shapes what the model will believe about every patient it meets. It's made long before there are any results to argue over, usually by whoever is cleaning the data. In this case, that was me.
-`,
-  },
-  {
     id: 'mindmaze',
     title: 'Helping a company find what it knows',
     where: 'MindMaze, product internship',
@@ -84,6 +71,19 @@ const projects = [
 {#colab-2} All a community has to offer is the people in it, which is an awkward thing to advertise when there aren't any. We began with no members and had to ask the first ones to believe in a room that was still mostly empty. So we built the thing that makes people come back, a next time: two event series, running on a schedule you could count on. Within a year there were more than fifty of us, and we had formed alliances with founder groups at Stanford and Michigan.
 
 {#colab-3} It was my first experience of running something in which nobody could be told what to do. People came because they wanted to, and they stayed when they had a hand in it. I've worked in more formal places since, and have found this to be true of them more often than the org chart suggests.
+`,
+  },
+  {
+    id: 'moshi',
+    title: 'Predicting who comes back to the hospital',
+    where: 'MoSHI Lab, University of Pittsburgh and Carnegie Mellon',
+    when: '2019–2020',
+    body: `
+{#moshi-1} Someone has pancreatic surgery, recovers, and is sent home. The hospital can no longer see how they're doing. Their phone and their Fitbit go on recording anyway, and at [[moshi|MoSHI Lab]] we wanted to know whether that record could tell us [who was about to be readmitted](comment:study). I still think it's a lovely idea, that the phone in your pocket might notice you were getting worse before anyone else did.
+
+{#moshi-2} My job was to turn those traces into something a model could learn from, one patient and one day at a time. The difficulty was in the gaps. A missing day might mean a flat battery. It might also mean the worst day of someone's month, spent in bed with the Fitbit on a nightstand, and the spreadsheet shows the same empty cell for both.
+
+{#moshi-3} Somebody has to decide how to treat that cell, and the decision shapes what the model will believe about every patient it meets. It's made long before there are any results to argue over, usually by whoever is cleaning the data. In this case, that was me.
 `,
   },
 ];
