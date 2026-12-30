@@ -38,7 +38,7 @@ const projects = [
     where: 'Renovus Capital Partners',
     when: '2024–present',
     body: `
-{#memory-1} A firm that has been investing for more than fifteen years has seen a great deal, and a model can use none of it until somebody puts it within reach. I co-built the data foundation that did this for Renovus, gathering its fund and portfolio records into one place and bringing on more than forty companies in twelve weeks.
+{#memory-1} I co-built the data foundation for AI at Renovus, gathering more than fifteen years of fund and portfolio records into one place. We brought on more than forty companies in twelve weeks. Until then, a model had no way to use what the firm had already seen.
 
 {#memory-2} Keeping that memory current is a [[coordination]] problem, and it's mine. I own portfolio reporting at Renovus, which means that every quarter I need numbers, by a hard deadline, from the CFOs and VPs of Finance at more than forty companies. None of them report to me, and most are about twice my age. I have a date to enforce and no authority to enforce it with, so it comes down to persuasion, persistence, and making it easier to answer me than to put me off. I've become very good at this. One quarter, with forty-three percent of the companies in, I got us to eighty percent in a day.
 
