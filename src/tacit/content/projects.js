@@ -22,7 +22,7 @@ const projects = [
       redline: 'Crosby publishes a benchmark of its own, RedlineBench, which tests how models handle a contract negotiation over several turns.',
     },
     body: `
-{#nda-1} Before a private equity firm can look closely at a company, somebody has to read a non-disclosure agreement. I led the team that built an AI tool to do the first review. It's used on live deals, and what took thirty to sixty minutes now takes five to ten. That left the harder question of whether anyone should believe it, so I designed the [[evaluation|evals]] that test it against outside counsel.
+{#nda-1} We built an AI tool in-house to review NDAs, along with custom [[evaluation|evals]] that test it against outside counsel. I led the team behind the tool and designed the evals. Somebody has to read a non-disclosure agreement before the firm can look closely at a company, and that first review used to take thirty to sixty minutes. The tool is now used on live deals, and it takes five to ten. That left the harder question of whether anyone should believe it.
 
 {#nda-2} The question took me a long way into AI and the law. I visited [Crosby](https://crosby.ai), an AI-native law firm, at [its headquarters in New York](comment:crosby),[^redline] and thought hard about how you build evals for work that can be verified. I was sure that contract review qualified. A lawyer has already marked up the document, so there is an answer sheet, and all that remains is to compare.
 
