@@ -32,11 +32,11 @@ export const intro = {
 
 {#summer} In the summer of 2019, I traveled across [[india|India]] teaching [[ai|artificial intelligence]] [alongside Stanford graduate students](comment:india). I was seventeen, a few weeks out of high school, and having an unreasonable amount of fun.
 
-{#since} I've been following that summer ever since: into [[moshi|oncology research]], a [[colab|community of student founders]] I helped start, and a company where I built software with [[mindmaze|neuroscientists]]. Today I lead AI at [[renovus|Renovus]], a private equity firm that invests in what people know. Thrive Holdings and Long Lake were created to buy services businesses and remake them with AI. I'm doing that work from inside a traditional firm, with the companies it already owns and the habits it already has.
+{#since} I've been following that summer ever since: into [[moshi|oncology research]], a [[colab|community of student founders]] I helped start, and a company where I built software with [[mindmaze|neuroscientists]]. Today I lead AI at [[renovus|Renovus]], a private equity firm that invests in what people know. I'm doing that work from inside a traditional firm, with the companies it already owns and the habits it already has.
 
 {#interests} Three interests run through all of it: artificial intelligence, the [[life-sciences|life sciences]], and how a small number of people [[organizations|organize themselves]] to build something difficult.
 
-{#recently} [Tacit](https://tacitlabs.co/) is where the three meet. It is trying to teach machines what the best scientists know, and to find out whether the machines have really learned it, which is the problem I'd most like to spend my time on. I made this site to show you how I think and what I've built, because I want to join your strategic operations team and help you build Tacit.
+{#recently} [Tacit](https://tacitlabs.co/) is where the three meet. It is trying to teach machines what the best scientists know, and to find out whether the machines have really learned it, which is the problem I'd most like to spend my time on. I made this site to show you how I think and what I've built.
 `,
   portrait: {
     src: '/tacit/portrait.webp',
@@ -69,9 +69,9 @@ export const letter = {
 
 {#experts} There's a part of this I'd especially like to take on. [LifeSciBench](https://openai.com/index/introducing-life-sci-bench/) drew on 173 scientists to write its tasks and 453 experts to review them. Behind a number like that is somebody getting hundreds of very busy people to do careful work by a certain date. I do a version of this every quarter, with the CFOs of more than forty companies, and I've come to enjoy it more than is probably normal.
 
-{#heart} Those are the sensible reasons. The truer one is that I care about this. My family moved to America for healthcare, and I've wanted to work on medicine ever since. I do my best work when I love the subject, and I love this one. This time I'm letting my heart lead, and I trust the rest of me to keep up.
+{#heart} Those are the sensible reasons. The truer one is that I care about this. My family moved to America for healthcare, and I've wanted to work on medicine ever since. I do my best work when I love the subject, and I love this one.
 
-{#next} I want to spend the next several years helping to build Tacit, among people who know far more biology than I do. I'd love to do it with you.
+{#next} I want to spend the next several years helping to build Tacit, among people who know far more biology than I do.
 `,
   signature: 'Rohit',
 };
