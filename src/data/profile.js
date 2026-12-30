@@ -16,9 +16,6 @@ const profile = {
       { text: 'Renovus Capital', href: 'https://renovuscapital.com' },
       ', where I’m transforming the real economy with AI.',
     ],
-    [
-      'Before that, I worked on reducing oncology readmissions at Carnegie Mellon, built a student entrepreneurship community, and taught AI with a team from Stanford. I studied economics at the University of Pittsburgh.',
-    ],
     ['When I’m not working, I’m probably deep in a biography, on a trail, or in the ocean.'],
   ],
 };

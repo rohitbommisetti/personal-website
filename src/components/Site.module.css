@@ -1,5 +1,6 @@
 /* Rohit Bommisetti, the main site. A sibling of /tacit: the same paper, type, margins and motion.
-   Ink on paper everywhere; the only colour is on the shelf and in a post's photographs. */
+   Ink on paper, and yellow under anything you can open. Other colour stays on the shelf and in
+   the photographs. */
 
 .site {
   --serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
@@ -31,6 +32,13 @@
 @media (hover: hover) { .site :where(a:hover) { text-decoration-color: currentColor; } }
 
 .when, .place, .quiet { font: var(--small); color: var(--dim); }
+
+/* A link in the text: a line of highlighter that fills in under the pointer. */
+.bio a, .prose a, .elsewhere a, .postTitle { text-decoration: underline 3px var(--marker); text-underline-offset: 0.2em; text-decoration-skip-ink: none; border-radius: 3px; transition: background-color 0.15s ease; }
+@media (hover: hover) {
+  .site :is(.bio, .prose, .elsewhere) a:hover { background: color-mix(in srgb, var(--marker) 34%, transparent); text-decoration-color: var(--marker); }
+  .post:hover .postTitle { background: color-mix(in srgb, var(--marker) 34%, transparent); }
+}
 
 /* ---- Header ---- */
 
@@ -86,7 +94,7 @@
 section > .posts { margin-top: 0; }
 .posts li + li { margin-top: 28px; }
 .site .post { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; margin: -12px; padding: 12px; border-radius: 20px; text-decoration: none; transition: background-color 0.15s ease; }
-.postTitle { font-weight: 600; }
+.postTitle { justify-self: start; font-weight: 600; }
 .about { grid-column: 1; max-width: 30em; color: var(--dim); text-wrap: pretty; }
 @media (hover: hover) { .site .post:hover { background: var(--wash); } }
 .draftBadge { display: inline-block; margin-inline-start: 8px; padding: 0 8px; border-radius: 6px; background: var(--wash); font: 500 0.75rem/1.6 var(--sans); letter-spacing: 0; color: var(--dim); vertical-align: 0.15em; }
