@@ -5,13 +5,13 @@
 export const background = {
   heading: 'A little about me.',
   body: `
-{#india} I lived in [[india|India]] for the first decade of my life. When I went back in the summer of 2019 to teach artificial intelligence, in Delhi, Mumbai and Bangalore, eight hours a day for six weeks, some of the students were my own age. It's a humbling way to find out whether you understand something. What I remember best is the first time their models recognized photos they had taken themselves. It still seems a little miraculous to me, and I'd like to keep it that way.
+{#india} I lived in [[india|India]] for the first decade of my life. In the summer of 2019 I went back to teach AI, and some of my students were my own age. What I remember best is the first time their models recognized photos they had taken themselves. It still seems a little miraculous to me.
 
-{#doctors} [[life-sciences|Medicine]] is the subject I keep coming back to. So far that has meant an oncology lab and a neurotherapeutics company, and in both I was the one building things for people who knew the science far better than I did. I came away with a lasting respect for how much can depend on the one person who knows the answer.
+{#doctors} [[life-sciences|Medicine]] is the subject I keep coming back to, first at an oncology lab and then at a neurotherapeutics company. In both, I built things for people who knew the science far better than I did.
 
-{#institutions} Startups interest me for a related reason. A handful of people take on something that would ordinarily require an institution, before anyone has settled whose job is whose. I started a community for founders in college to be near more of it, and I'm still fascinated by what happens to [[organizations]] when a new technology arrives: [who changes first, and what gets left behind](comment:boundaries).
+{#institutions} I'm also fascinated by what happens to [[organizations]] when a new technology arrives: [who changes first, and what gets left behind](comment:boundaries).
 
-{#notebooks} I read a lot, biographies especially, and I [[writing|write]] to find out what I think. Much of that happens in paper notebooks, and I will admit to caring about the paper. This website is partly an attempt to make some software that feels like one. When I'm doing neither, I'm probably on a trail or in the ocean.
+{#notebooks} I read a lot, biographies especially, and I [[writing|write]] to find out what I think, much of it in paper notebooks. When I'm doing neither, I'm probably on a trail or in the ocean.
 `,
 };
 
