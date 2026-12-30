@@ -52,31 +52,6 @@ const comments = {
     ],
   },
 
-  buyers: {
-    width: 540,
-    room: 260,
-    items: [
-      {
-        name: 'Thrive Holdings',
-        site: 'techcrunch.com',
-        link: 'https://techcrunch.com/2026/08/12/openai-backed-thrive-holdings-raises-2b-to-bring-ai-to-the-enterprise/',
-        figure: '$2B',
-        unit: 'raised',
-        about: 'In August 2026, at a $12 billion valuation. It has more than 70 businesses so far, most of them accounting firms and IT companies.',
-      },
-      {
-        // The price and the closing: lw.com, September 2026. The forty acquisitions are from General
-        // Catalyst, an investor in Long Lake.
-        name: 'Long Lake',
-        site: 'generalcatalyst.com',
-        link: 'https://www.generalcatalyst.com/stories/manufacturing-outliers-long-lake',
-        figure: '$6.3B',
-        unit: 'one deal',
-        about: 'American Express Global Business Travel, bought in September 2026. Forty acquisitions in two and a half years, all run on an AI platform of its own.',
-      },
-    ],
-  },
-
   study: {
     width: 420,
     room: 260,

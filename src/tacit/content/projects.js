@@ -7,11 +7,11 @@ const projects = [
     where: 'Renovus Capital Partners',
     when: '2024–present',
     body: `
-{#renovus-1} Success is a difficult thing to interrupt. Among small buyout firms, returns at [Renovus](https://renovuscapital.com) have ranked [first in the world four years running](comment:ranking), which is a very good reason to keep doing things the way you always have. So I started with a live demo. The firm was using ChatGPT, I thought it should be on Claude, and the most persuasive argument I could make was to show it working. We switched. Thirty days later, about ninety-five percent of the firm was using it.
+{#renovus-1} It's hard to argue with a firm that keeps winning. For four years running, [Renovus](https://renovuscapital.com) has been ranked [the best-performing small buyout firm in the world](comment:ranking). It was using ChatGPT, I thought it should be using Claude, and rather than argue the point, I gave a live demo. We switched, and within thirty days about ninety-five percent of the firm was using it.
 
 {#renovus-2} I lead AI at Renovus. I defined the firm's strategy, from where we invest to how each team changes the way it works, and then built much of what the strategy called for: custom skills for deals, fund administration and portfolio monitoring, a contract reviewer now used on live deals, and the training that brought more than fifty colleagues along. The work now reaches past our own walls. I've advised the leadership of [two portfolio companies on AI strategies of their own](comment:companies), and I'm driving one of those programs from roadmap to rollout.
 
-{#renovus-3} What makes this consequential is what Renovus owns. Its companies work in education, healthcare, technology and professional services, and nearly everything they sell is something a person knows how to do. [Thrive Holdings and Long Lake](comment:buyers) were founded to find out what [[ai|artificial intelligence]] makes possible in businesses like these. I get to pursue the same question inside a firm that was already running, where every improvement has to win over someone who has done the job well for years without it.
+{#renovus-3} Renovus invests in education, healthcare, technology and professional services. When you buy a company like that, you're mostly buying what its people know, so [[ai|AI]] is a bigger deal for us than it would be for a firm that buys factories.
 `,
   },
   {

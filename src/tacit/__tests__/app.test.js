@@ -167,11 +167,11 @@ test('the two companies open from the words about them, and Escape puts them awa
 
 test('the ranking opens from the words about it, and links to HEC Paris', () => {
   open('/tacit');
-  fireEvent.click(screen.getByRole('button', { name: 'first in the world four years running' }));
+  fireEvent.click(screen.getByRole('button', { name: 'the best-performing small buyout firm in the world' }));
   expect(screen.getAllByText('1st')).toHaveLength(4);
   fireEvent.click(screen.getByRole('button', { name: /^two portfolio companies/ })); // one at a time
   expect(screen.queryAllByText('1st')).toHaveLength(0);
-  fireEvent.click(screen.getByRole('button', { name: 'first in the world four years running' }));
+  fireEvent.click(screen.getByRole('button', { name: 'the best-performing small buyout firm in the world' }));
   expect(screen.queryByRole('link', { name: /Opensity/ })).toBeNull();
   expect(screen.getByRole('link', { name: /HEC Paris/ }).href).toMatch(/^https:\/\/www\.hec\.edu\//);
 });
