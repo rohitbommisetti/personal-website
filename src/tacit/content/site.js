@@ -44,9 +44,8 @@ export const intro = {
     alt: 'Rohit Bommisetti in a navy blazer and white shirt, smiling, hands folded on a wooden table.',
     caption: 'Dressed for the occasion.',
   },
-  // The handwritten note beneath the photograph.
-  aside: 'Highlighted words are also places on a map. Pick one, or pull it off the page. Select any sentence to highlight it yourself; only you will see it.',
-  signature: 'Rohit',
+  // The note beneath the photograph.
+  aside: 'Words underlined in yellow are also places on a map. Pick one, or pull it off the page. Select any sentence to highlight it yourself; only you will see it.',
 };
 
 export const writing = {
@@ -80,8 +79,8 @@ export const colophon = {
   body: `
 The idea of one document with two interfaces owes a good deal to [Linus Lee](https://thesephist.com), who writes about giving ideas a surface you can touch; to [Bret Victor](https://worrydream.com), whose explorable explanations are the reason a word in these pages can be dragged; and to the notebooks of [Ink & Switch](https://www.inkandswitch.com).
 
-Yellow means one thing throughout: this word is also on the map. Green is whatever you highlight yourself, and it stays in your browser. The picture on the first page is a young fern, still curled up, set in the dots of a dot-grid notebook. The spiral, the warm paper, the dots and the dark map are a nod to [Tacit's own site](https://tacitlabs.co).
+Yellow means one thing throughout: this word is also on the map. Green is whatever you highlight yourself, and it stays in your browser. The picture on the first page is a young fern, still curled up, set in the dots of a dot-grid notebook. The spiral and the dots under the map are a nod to [Tacit's own site](https://tacitlabs.co).
 
-Titles are set in EB Garamond and everything else in Schibsted Grotesk, a pairing that keeps close to theirs, and the pen is Nothing You Could Do. The site collects nothing about you. It keeps your place in the essay, and which words you've looked at, in your own browser.
+Titles and the essay are set in EB Garamond and everything else in Schibsted Grotesk, a pairing that keeps close to theirs, and the pen is Nothing You Could Do. The site collects nothing about you. It keeps your place in the essay, and which words you've looked at, in your own browser.
 `,
 };

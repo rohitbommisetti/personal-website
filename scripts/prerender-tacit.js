@@ -60,9 +60,9 @@ const head = ({ route, description, type = 'website' }) => {
     `<meta name="author" content="${esc(site.author)}">`,
     `<meta name="robots" content="${LISTED ? 'index,follow' : 'noindex,nofollow,noarchive,nosnippet,noimageindex'}">`,
     ...(LISTED ? [`<link rel="canonical" href="${SITE}${route}">`] : []),
-    '<meta name="theme-color" content="#f8f5ec">',
+    '<meta name="theme-color" content="#fcfcfa">',
     // Before anything is drawn, so a dark page never flashes white. The same rule as lib/theme.js.
-    `<script>try{var t=JSON.parse(localStorage.getItem('tacit:theme'))}catch(e){}if((t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#171b27'}</script>`,
+    `<script>try{var t=JSON.parse(localStorage.getItem('tacit:theme'))}catch(e){}if((t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#14161b'}</script>`,
     '<link rel="icon" type="image/svg+xml" href="/tacit/icon.svg?v=3">',
     `<link rel="preload" href="${font('eb-garamond')}" as="font" type="font/woff2" crossorigin>`,
     `<link rel="preload" href="${font('schibsted-grotesk')}" as="font" type="font/woff2" crossorigin>`,

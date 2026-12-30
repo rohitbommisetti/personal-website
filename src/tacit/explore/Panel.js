@@ -111,7 +111,9 @@ const Panel = ({ selected, steps, onPick, onPair }) => {
       {!concept && <Invitation onPair={onPair} onPick={onPick} marked={[...new Set(marks.map((m) => conceptFor(m.block)))]} />}
       {concept && (
         <div key={selected} className="panel-content">
-          <button type="button" className="quiet close" onClick={closePanel}>Close</button>
+          <button type="button" className="close" onClick={closePanel} aria-label="Close" title="Close (Esc)">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+          </button>
           <div aria-live="polite">
             <Connection steps={steps} />
             <header>

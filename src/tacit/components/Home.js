@@ -1,67 +1,68 @@
 import React, { useEffect, useRef } from 'react';
 import { site, contact, intro, writing, work, letter, colophon } from '../content/site';
 import { background, photographs } from '../content/background';
-import { EXPLORE, HOME, introSection, backgroundSection, letterSection, projects, essays } from '../lib/library';
+import { EXPLORE, introSection, backgroundSection, letterSection, projects, essays } from '../lib/library';
 import { parseBlocks } from '../lib/markup';
 import { Blocks, Inline } from './Text';
-import { figures } from './figures';
-import Illustration from './illustrations';
+import Contents from './Contents';
 import Link from './Link';
 import Photographs from './Photographs';
-import Wordmark from './Wordmark';
+import Project from './Project';
 import { useApp } from './context';
 
 const links = [
   contact.email && { text: 'Email', href: `mailto:${contact.email}` },
+  contact.resume && { text: 'Résumé', href: contact.resume, file: true },
   contact.linkedin && { text: 'LinkedIn', href: contact.linkedin },
-  contact.resume && { text: 'Résumé', href: contact.resume },
   contact.website && { text: 'bommisetti.org', href: contact.website },
 ].filter(Boolean);
+const newTab = { target: '_blank', rel: 'noreferrer' };
 
-const ContactLinks = () => (
-  <ul className="contact">
-    {links.map(({ text, href }) => (
-      <li key={text}><a href={href}>{text}</a></li>
-    ))}
-  </ul>
-);
+let arrived = false; // the entrance plays once a visit, not on every return from the map
 
 const Home = ({ onCover }) => {
   const cover = useRef(null);
+  const entering = useRef(!arrived);
   const { switchTo } = useApp();
+
+  useEffect(() => {
+    arrived = true;
+  }, []);
 
   // While the title page is in view the header is part of it.
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
-    const observer = new IntersectionObserver(([entry]) => onCover(entry.isIntersecting), { rootMargin: '0px 0px -95% 0px' });
-    observer.observe(cover.current);
+    const observer = new IntersectionObserver(([entry]) => onCover(entry.isIntersecting), { rootMargin: '-84px 0px 0px 0px' });
+    observer.observe(cover.current.querySelector('h1'));
     return () => observer.disconnect();
   }, [onCover]);
 
   return (
-    <main id="content" className="home">
+    <main id="content" className={`home${entering.current ? ' is-entering' : ''}`}>
+      <Contents />
       <header className="cover" ref={cover}>
-        <div className="cover-art" aria-hidden="true"><div className="cover-print" /></div>
-        <Wordmark as="h1" className="is-large" carried />
+        <div className="fern" aria-hidden="true" />
+        <h1 aria-label="Rohit at Tacit">
+          <span data-concept="rohit">Rohit</span> at <span data-concept="tacit">Tacit</span>
+        </h1>
         <p className="subtitle">{site.subtitle}</p>
-        <p className="ways">
-          <Link href={`${HOME}#intro`}>Start reading</Link>
-          <Link href={EXPLORE} onNavigate={() => switchTo('explore')}>Open the map <kbd>E</kbd></Link>
+        <p className="actions">
+          <Link href={EXPLORE} className="button" onNavigate={() => switchTo('explore')}>Open the map</Link>
+          {contact.resume && <a className="button is-quiet" href={contact.resume} {...newTab}>Résumé</a>}
         </p>
       </header>
 
       <div className="page">
-        <section id="intro" className="intro">
+        <section id="intro" className="intro" aria-label="Introduction">
           <div className="margin portrait">
-            <figure className="polaroid">
-              <img src={intro.portrait.src} width={intro.portrait.width} height={intro.portrait.height} alt={intro.portrait.alt} />
-              <figcaption className="hand">{intro.portrait.caption}</figcaption>
+            <figure>
+              <img className="picture" src={intro.portrait.src} width={intro.portrait.width} height={intro.portrait.height} alt={intro.portrait.alt} />
+              <figcaption>{intro.portrait.caption}</figcaption>
             </figure>
-            <p className="hand aside">{intro.aside}</p>
+            <p>{intro.aside}</p>
           </div>
           <div className="prose">
             <Blocks section={introSection} addressable />
-            <p className="hand signature">{intro.signature}</p>
           </div>
         </section>
 
@@ -70,12 +71,11 @@ const Home = ({ onCover }) => {
           <ol className="essays">
             {essays.map((essay) => (
               <li key={essay.slug} data-at={essay.concept}>
-                <div>
-                  <h3><Link href={essay.path}>{essay.title}</Link></h3>
-                  <p>{essay.description}</p>
-                  <p className="facts">{essay.date}, {essay.minutes} min</p>
-                </div>
-                <Illustration name={essay.illustration} />
+                <Link href={essay.path} className="row">
+                  <span className="row-title">{essay.title}</span>
+                  <span className="when">{essay.minutes} min</span>
+                  <span className="row-about">{essay.description}</span>
+                </Link>
               </li>
             ))}
           </ol>
@@ -83,19 +83,7 @@ const Home = ({ onCover }) => {
 
         <section id="work" aria-labelledby="work-heading">
           <h2 id="work-heading">{work.heading}</h2>
-          {projects.map((project) => {
-            const Demo = project.demo && figures[project.demo];
-            return (
-              <article key={project.slug} id={project.anchor} className="project" data-at={project.concept || project.slug}>
-                <h3>{project.title}</h3>
-                <p className="facts">{project.where}, {project.when}</p>
-                <div className="prose">
-                  <Blocks section={project} />
-                  {Demo && <Demo />}
-                </div>
-              </article>
-            );
-          })}
+          {projects.map((project) => <Project key={project.slug} project={project} />)}
         </section>
 
         <section id="background" aria-labelledby="background-heading">
@@ -112,7 +100,11 @@ const Home = ({ onCover }) => {
             <Blocks section={letterSection} />
             <p className="hand signature">{letter.signature}</p>
           </div>
-          <ContactLinks />
+          <ul className="contact">
+            {links.map(({ text, href, file }) => (
+              <li key={text}><a href={href} {...(file ? newTab : {})}>{text}</a></li>
+            ))}
+          </ul>
         </section>
 
         <footer className="colophon">

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { conceptById, essays, EXPLORE, HOME } from '../lib/library';
 import { readPosition, savePosition } from '../lib/memory';
 import { Blocks } from './Text';
-import Illustration from './illustrations';
 import Link from './Link';
 import Photographs from './Photographs';
 
@@ -43,12 +42,11 @@ const Essay = ({ essay }) => {
     <main id="content" className="page essay">
       <article>
         <header>
-          <p className="back"><Link href={`${HOME}#writing`}>Writing</Link></p>
+          <p className="back"><Link href={`${HOME}#writing`}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.750 4 5.750 8l4 4" /></svg>Writing</Link></p>
           <h1>{essay.title}</h1>
           <p className="subtitle">{essay.description}</p>
           <p className="facts">Rohit Bommisetti, {essay.date}, {essay.minutes} min</p>
           <Bookmark slug={essay.slug} />
-          <Illustration name={essay.illustration} />
         </header>
         <div className="prose">
           {guesses && <p className="legend">A wavy line in the margin marks a guess.</p>}

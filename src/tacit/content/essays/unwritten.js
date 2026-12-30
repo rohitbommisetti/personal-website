@@ -3,7 +3,6 @@ const essay = {
   title: 'The Things We Never Write Down',
   description: 'On tacit knowledge, the work of making it legible to a machine, and how long it takes to learn whether an expert was right.',
   date: 'December 2026',
-  illustration: 'unwritten',
   concept: 'tacit-knowledge',
   photographs: [
     {

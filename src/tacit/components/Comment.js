@@ -13,7 +13,8 @@ const placeFor = (el, { width: most, room }) => {
   const panel = el.closest('.panel'); // on the map, which cuts off whatever is outside it
   const { top, bottom } = panel ? panel.getBoundingClientRect() : { top: 80, bottom: window.innerHeight };
   const above = last.bottom + room > bottom && first.top - top > room;
-  return { width, left, ...(above ? { bottom: origin.bottom - first.top + 8 } : { top: last.bottom - origin.top + 8 }) };
+  const origin_ = `${Math.round(Math.max(12, Math.min(width - 12, last.left + Math.min(last.width, 80) / 2 - origin.left - left)))}px ${above ? '100%' : '0%'}`;
+  return { width, left, transformOrigin: origin_, ...(above ? { bottom: origin.bottom - first.top + 8 } : { top: last.bottom - origin.top + 8 }) };
 };
 
 const Item = ({ name, site, link, term, figure, unit, years, about }) => (
@@ -52,13 +53,17 @@ const Comment = ({ name, children }) => {
   const comment = comments[name];
   const [open, setOpen] = useState(null); // 'resting' or 'kept'
   const [place, setPlace] = useState(null);
+  const [leaving, setLeaving] = useState(false);
   const words = useRef(null);
   const box = useRef(null);
   const timer = useRef(0);
+  const exit = useRef(0);
   const id = useId();
 
   const show = (how) => {
     clearTimeout(timer.current);
+    clearTimeout(exit.current);
+    setLeaving(false);
     if (!open) setPlace(placeFor(words.current, comment));
     setOpen(how);
   };
@@ -74,7 +79,19 @@ const Comment = ({ name, children }) => {
   };
   const toggle = () => (open === 'kept' ? setOpen(null) : show('kept'));
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => {
+    clearTimeout(timer.current);
+    clearTimeout(exit.current);
+  }, []);
+  // Keep the box for the length of its exit.
+  const was = useRef(open);
+  useEffect(() => {
+    if (was.current && !open) {
+      setLeaving(true);
+      exit.current = setTimeout(() => setLeaving(false), 120);
+    }
+    was.current = open;
+  }, [open]);
   useEffect(() => {
     if (!open) return undefined;
     const close = () => setOpen(null);
@@ -122,8 +139,8 @@ const Comment = ({ name, children }) => {
       >
         {children}
       </span>
-      {open && (
-        <span ref={box} id={id} role="note" className="comment-box" style={place} onPointerEnter={enter} onPointerLeave={leave}>
+      {(open || leaving) && (
+        <span ref={box} id={id} role="note" aria-hidden={!open || undefined} className={`comment-box${open ? '' : ' is-leaving'}`} style={place} onPointerEnter={enter} onPointerLeave={leave}>
           {comment.photo ? <Photo {...comment} /> : comment.items.map((item) => <Item key={item.name} {...item} />)}
         </span>
       )}

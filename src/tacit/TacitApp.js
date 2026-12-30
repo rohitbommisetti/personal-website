@@ -5,10 +5,9 @@ import { carryConcepts } from './lib/transition';
 import { pullWord } from './lib/pull';
 import { site } from './content/site';
 import { AppContext } from './components/context';
-import Header, { SectionLinks } from './components/Header';
+import Header from './components/Header';
 import Home from './components/Home';
 import Essay from './components/Essay';
-import Miniature from './components/Miniature';
 import Highlighter from './components/Highlighter';
 import Link from './components/Link';
 import Explore from './explore/Explore';
@@ -27,6 +26,8 @@ const exploreHref = ({ concept, from, view }) => {
   const query = params.toString();
   return query ? `${EXPLORE}?${query}` : EXPLORE;
 };
+
+const AT_ONCE = { instant: true }; // nobody wants to watch a keyboard shortcut
 
 const isTyping = (el) => el && (el.isContentEditable || /^(TEXTAREA|SELECT)$/.test(el.tagName) || (el.tagName === 'INPUT' && !/^(radio|checkbox|button)$/.test(el.type)));
 
@@ -68,8 +69,6 @@ const TacitApp = ({ initialPath }) => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const room = document.documentElement.scrollHeight - window.innerHeight;
-      document.documentElement.style.setProperty('--progress', room > 0 ? Math.min(1, window.scrollY / room).toFixed(4) : 0);
       let found = null;
       if (window.scrollY > 60) {
         document.querySelectorAll('[data-at]').forEach((el) => {
@@ -93,18 +92,18 @@ const TacitApp = ({ initialPath }) => {
 
   // Any link. Crossing between modes carries the words across.
   const go = useCallback(
-    (href, options, after) => {
+    (href, options = {}, after) => {
       const crossing = (new URL(href, window.location.origin).pathname === EXPLORE) !== (latest.current.mode === 'explore');
-      if (crossing) carryConcepts(() => navigate(href, options), after);
+      if (crossing) carryConcepts(() => navigate(href, options), after, options.instant);
       else navigate(href, options);
     },
     [navigate]
   );
 
   const enterExplore = useCallback(
-    (concept) => {
+    (concept, options) => {
       origin.current = { path: latest.current.path, y: window.scrollY, concept };
-      go(exploreHref({ concept }));
+      go(exploreHref({ concept }), options);
     },
     [go]
   );
@@ -125,26 +124,26 @@ const TacitApp = ({ initialPath }) => {
   );
 
   const switchTo = useCallback(
-    (target) => {
+    (target, options = {}) => {
       const now = latest.current;
       if (target === now.mode) return;
       if (target === 'explore') {
-        enterExplore(now.here);
+        enterExplore(now.here, options);
         return;
       }
       const from = origin.current;
       const { concept } = now.state;
       // Nothing new was picked: return to the very line. Otherwise, to the passage last read.
       if (from && (!concept || concept === from.concept)) {
-        go(from.path, { y: from.y });
+        go(from.path, { ...options, y: from.y });
         return;
       }
       if (!concept) {
-        go(HOME);
+        go(HOME, options);
         return;
       }
       const { href } = resolvePassage(conceptById[concept].passages[0]);
-      go(href, undefined, () => {
+      go(href, options, () => {
         const passage = document.getElementById(href.split('#')[1]);
         if (!passage) return;
         passage.classList.add('is-arrival');
@@ -176,8 +175,8 @@ const TacitApp = ({ initialPath }) => {
       const key = e.key.toLowerCase();
       if (key === 'escape' && latest.current.mode === 'explore') closePanel();
       else if (e.repeat || e.shiftKey) return;
-      else if (key === 'e' && latest.current.mode === 'read') switchTo('explore');
-      else if (key === 'r' && latest.current.mode === 'explore') switchTo('read');
+      else if (key === 'e' && latest.current.mode === 'read') switchTo('explore', AT_ONCE);
+      else if (key === 'r' && latest.current.mode === 'explore') switchTo('read', AT_ONCE);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -207,9 +206,7 @@ const TacitApp = ({ initialPath }) => {
     <AppContext.Provider value={app}>
       <a className="skip" href="#content">Skip to content</a>
       <Header mode={mode} onCover={path === HOME && cover} />
-      {mode === 'read' && path !== HOME && <SectionLinks className="page-nav" />}
       {page}
-      {mode === 'read' && !(path === HOME && cover) && <Miniature here={here} />}
       <Highlighter place={path + search} mode={mode} />
       {pulled && (
         <AppContext.Provider value={{ ...app, pull: undefined, selected: pulled }}>

@@ -10,6 +10,7 @@ import { useLine } from './useLine';
 import Panel from './Panel';
 import Rulings from './Rulings';
 import Slip from './Slip';
+import Segmented from '../components/Segmented';
 
 const DIRECTIONS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
 
@@ -84,14 +85,11 @@ const Explore = ({ state, preview = false }) => {
       {!preview && <h1 className="sr-only">Explore: a map of the same document</h1>}
       <div className="desk">
         <div className="arrange">
-          <div role="group" aria-label="Arrange by" className="arrange-views">
-            <span aria-hidden="true">Arrange by</span>
+          <Segmented label="Arrange by" at={views.indexOf(view)}>
             {views.map((v) => (
-              <button key={v.id} type="button" className="textual" aria-pressed={v.id === view.id} onClick={() => setView(v.id)}>
-                {v.label.toLowerCase()}
-              </button>
+              <button key={v.id} type="button" aria-pressed={v.id === view.id} onClick={() => setView(v.id)}>{v.label}</button>
             ))}
-          </div>
+          </Segmented>
           <p className="caption">{view.caption}</p>
         </div>
         <div className="stage-frame">

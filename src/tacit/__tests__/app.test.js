@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import TacitApp from '../TacitApp';
 import { changeMarks } from '../lib/memory';
 
@@ -145,6 +145,15 @@ test('what a reader highlights is listed on the map, and can be removed there', 
   expect(screen.queryByRole('region', { name: 'Your highlights' })).not.toBeInTheDocument();
 });
 
+test('a project unfolds and folds again', () => {
+  open('/tacit');
+  const button = screen.getByRole('button', { name: /^Read the rest of Giving a firm a memory/ });
+  expect(button).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(button);
+  expect(button).toHaveAttribute('aria-expanded', 'true');
+  expect(button).toHaveTextContent(/^Show less/);
+});
+
 test('light and dark can be switched, and the choice is remembered', () => {
   open('/tacit');
   fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
@@ -165,13 +174,13 @@ test('the two companies open from the words about them, and Escape puts them awa
   expect(words).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('the ranking opens from the words about it, and links to HEC Paris', () => {
+test('the ranking opens from the words about it, and links to HEC Paris', async () => {
   open('/tacit');
   fireEvent.click(screen.getByRole('button', { name: 'the best-performing small buyout firm in the world' }));
   expect(screen.getAllByText('1st')).toHaveLength(4);
   fireEvent.click(screen.getByRole('button', { name: /^two portfolio companies/ })); // one at a time
-  expect(screen.queryAllByText('1st')).toHaveLength(0);
+  await waitFor(() => expect(screen.queryAllByText('1st')).toHaveLength(0)); // after its exit
   fireEvent.click(screen.getByRole('button', { name: 'the best-performing small buyout firm in the world' }));
-  expect(screen.queryByRole('link', { name: /Opensity/ })).toBeNull();
+  await waitFor(() => expect(screen.queryByRole('link', { name: /Opensity/ })).toBeNull());
   expect(screen.getByRole('link', { name: /HEC Paris/ }).href).toMatch(/^https:\/\/www\.hec\.edu\//);
 });

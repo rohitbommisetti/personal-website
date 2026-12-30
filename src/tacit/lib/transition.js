@@ -31,8 +31,8 @@ const unname = (pairs) =>
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export const carryConcepts = (update, after = () => {}) => {
-  if (!document.startViewTransition || prefersReducedMotion() || document.hidden) {
+export const carryConcepts = (update, after = () => {}, instant = false) => {
+  if (instant || !document.startViewTransition || prefersReducedMotion() || document.hidden) {
     flushSync(update);
     after();
     return;
