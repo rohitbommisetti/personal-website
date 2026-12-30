@@ -35,7 +35,7 @@ export const intro = {
 
 {#interests} Three interests run through all of it: artificial intelligence, the [[life-sciences|life sciences]], and how a small number of people [[organizations|organize themselves]] to build something difficult.
 
-{#recently} [Tacit](https://tacitlabs.co/) is where the three meet. Tacit is working on a foundational problem in the life sciences which I believe is important, and which I'd like to contribute to.
+{#recently} [Tacit](https://tacitlabs.co/) is where the three meet.
 
 {#interface} I wanted to show all of this a little differently, so this site is both a page and [a map](/tacit/explore). Words underlined in yellow are on both. Pick one, or pull it off the page, to see how it connects to the rest. You can also select any sentence to highlight it, and only you will see it.
 `,
