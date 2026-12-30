@@ -187,7 +187,6 @@
 .portrait { top: 80px; font: var(--caption); color: var(--graphite); }
 .picture, .photograph img { display: block; width: 100%; height: auto; border-radius: 12px; outline: 1px solid var(--outline); outline-offset: -1px; }
 .portrait figcaption { margin-top: 10px; }
-.portrait > p { margin-top: 10px; }
 
 .prose > p + p, .prose > .figure + p, .prose > p + .figure { margin-top: 1.15em; }
 
@@ -439,7 +438,6 @@ kbd { font: 500 0.75rem/1.5 var(--sans); color: var(--graphite); padding: 0 6px;
   .portrait figure { display: contents; }
   .portrait .picture { grid-row: 1 / 3; }
   .portrait figcaption { align-self: end; margin: 0; color: var(--ink); }
-  .portrait > p { grid-column: 2; margin-top: 4px; }
   .page .note { float: none; display: none; width: auto; margin: 0; }
   .page .note[data-open] { display: block; margin: 10px 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--wash); color: var(--graphite); }
   .illustrated { display: flex; flex-direction: column; }
@@ -501,7 +499,7 @@ kbd { font: 500 0.75rem/1.5 var(--sans); color: var(--graphite); padding: 0 6px;
 
 @media print {
   @page { margin: 22mm 20mm; }
-  .site-header, .contents, .comment-box, .highlighter, .actions, .fern, .unfold, .portrait > p, .onward, .back, .bookmark, .contact, .colophon details, .skip { display: none !important; }
+  .site-header, .contents, .comment-box, .highlighter, .actions, .fern, .unfold, .onward, .back, .bookmark, .contact, .colophon details, .skip { display: none !important; }
   .cover, .page { padding: 0; margin: 0; }
   .margin { position: static; width: 40mm; margin: 8mm 0; }
   .more { display: block; }

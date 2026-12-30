@@ -59,7 +59,6 @@ const Home = ({ onCover }) => {
               <img className="picture" src={intro.portrait.src} width={intro.portrait.width} height={intro.portrait.height} alt={intro.portrait.alt} />
               <figcaption>{intro.portrait.caption}</figcaption>
             </figure>
-            <p>{intro.aside}</p>
           </div>
           <div className="prose">
             <Blocks section={introSection} addressable />

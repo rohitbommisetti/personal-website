@@ -35,7 +35,9 @@ export const intro = {
 
 {#interests} Three interests run through all of it: artificial intelligence, the [[life-sciences|life sciences]], and how a small number of people [[organizations|organize themselves]] to build something difficult.
 
-{#recently} [Tacit](https://tacitlabs.co/) is where the three meet. It is trying to teach machines what the best scientists know, and to find out whether the machines have really learned it, which is the problem I'd most like to spend my time on. I made this site to show you how I think and what I've built.
+{#recently} [Tacit](https://tacitlabs.co/) is where the three meet. Tacit is working on a foundational problem in the life sciences which I believe is important, and which I'd like to contribute to.
+
+{#interface} I wanted to show all of this a little differently, so this site is both a page and [a map](/tacit/explore). Words underlined in yellow are on both. Pick one, or pull it off the page, to see how it connects to the rest. You can also select any sentence to highlight it, and only you will see it.
 `,
   portrait: {
     src: '/tacit/portrait.webp',
@@ -44,8 +46,6 @@ export const intro = {
     alt: 'Rohit Bommisetti in a navy blazer and white shirt, smiling, hands folded on a wooden table.',
     caption: 'Dressed for the occasion.',
   },
-  // The note beneath the photograph.
-  aside: 'Words underlined in yellow are also places on a map. Pick one, or pull it off the page. Select any sentence to highlight it yourself; only you will see it.',
 };
 
 export const writing = {
