@@ -86,6 +86,7 @@ test('wordmark names read as names', () => {
 });
 
 test('every comment in the copy exists, and every comment is used', () => {
-  const used = sections.flatMap((section) => section.blocks.flatMap((b) => (b.text ? parseInline(b.text) : []))).filter((t) => t.type === 'link' && t.href.startsWith('comment:')).map((t) => t.href.slice(8));
+  const texts = [...sections.flatMap((section) => section.blocks.map((b) => b.text)), ...connections.map(([, , note]) => note)];
+  const used = texts.flatMap((text) => (text ? parseInline(text) : [])).filter((t) => t.type === 'link' && t.href.startsWith('comment:')).map((t) => t.href.slice(8));
   expect([...new Set(used)].sort()).toEqual(Object.keys(comments).sort());
 });

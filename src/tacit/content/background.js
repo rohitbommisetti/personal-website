@@ -5,13 +5,11 @@
 export const background = {
   heading: 'A little about me.',
   body: `
-{#india} I lived in [[india|India]] for the first decade of my life. In the summer of 2019 I went back to teach AI, and some of my students were my own age. What I remember best is the first time their models recognized photos they had taken themselves. It still seems a little miraculous to me.
+{#through-line} [[ai|AI]] has been a through-line in my life much before the ChatGPT moment. From teaching to research to deploying AI across enterprises, I've seen multiple variations of the same technology across different settings.
 
-{#doctors} [[life-sciences|Medicine]] is the subject I keep coming back to, first at an oncology lab and then at a neurotherapeutics company. In both, I built things for people who knew the science far better than I did.
+{#drawn} I'm drawn to hard problems and working with good people. I want to build a better future. I believe in taking your work seriously, but not yourself.
 
-{#institutions} I'm also fascinated by what happens to [[organizations]] when a new technology arrives: [who changes first, and what gets left behind](comment:boundaries).
-
-{#notebooks} I read a lot, biographies especially, and I [[writing|write]] to find out what I think, much of it in paper notebooks. When I'm doing neither, I'm probably on a trail or in the ocean.
+{#free-time} In my free time, I like to read, go on long hikes, and catch up with friends.
 `,
 };
 
