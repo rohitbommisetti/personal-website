@@ -51,7 +51,7 @@ const pages = [
 
 const head = ({ route, description, type = 'website' }) => {
   const title = titleFor(route);
-  const image = `${SITE}/tacit/card.png`;
+  const image = `${SITE}/tacit/card.png?v=2`;
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',

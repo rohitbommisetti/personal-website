@@ -36,7 +36,7 @@ The map has no copy of its own. A concept points at paragraphs, such as `essay:t
 
 The portrait is `intro.portrait` in `content/site.js`. For the others, put the file in `public/tacit/` and add an entry to `photographs` in `content/background.js`, or to an essay's own `photographs`. About 900px wide is plenty.
 
-`images/fern.png` is the picture on the title page: a curled fern in dots, spaced to fall on the paper's own dot grid. It's used as a mask, so only its shape matters and the page's ink colours it in either mode. `public/tacit/card.png` is the same picture in the dark colours, for link previews.
+`images/fern.png` is the picture on the title page: a curled fern in dots, spaced to fall on the paper's own dot grid. It's used as a mask, so only its shape matters and the page's ink colours it in either mode. `public/tacit/card.png` is the title page as a picture, for link previews; `scripts/draw-cards.js` draws it.
 
 Yellow highlighter (`--marker`) means one thing: this word is also on the map. Keep it for that. Green (`--reader`) is the reader's own. The tab icon uses the cover's own ink and paper. The icon is the title page's fern, drawn solid so that it reads at 16 pixels.
 

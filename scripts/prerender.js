@@ -12,7 +12,8 @@ const lib = require('./posts-lib');
 const SITE = 'https://bommisetti.org';
 const BUILD = path.join(lib.ROOT, 'build');
 const SRC_DATA = path.join(lib.ROOT, 'src', 'data');
-const DEFAULT_IMAGE = `${SITE}/og-image.jpg?v=1`;
+const PORTRAIT = `${SITE}/og-image.jpg?v=1`; // who this is, for search engines
+const CARD = `${SITE}/card.png?v=1`; // what a shared link shows; drawn by draw-cards.js
 const PREVIEW_TEXT = 'Renovus Capital'; // what link previews show under the title
 
 // The data files are ES modules; load them without a bundler.
@@ -58,7 +59,7 @@ const person = {
   '@id': `${SITE}/#person`,
   name: profile.name,
   url: SITE,
-  image: DEFAULT_IMAGE,
+  image: PORTRAIT,
   description: profile.description,
   worksFor: { '@type': 'Organization', name: profile.employer.name, url: profile.employer.url },
   alumniOf: profile.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
@@ -121,7 +122,7 @@ posts.forEach((meta) => {
   const { body } = lib.parse(fs.readFileSync(lib.postPath(meta.slug), 'utf8'));
   const html = marked.parse(body);
   const url = `${SITE}/writing/${meta.slug}`;
-  const image = meta.cover ? absolute(meta.cover) : DEFAULT_IMAGE;
+  const image = meta.cover ? absolute(meta.cover) : CARD;
   const inlineImages = [...html.matchAll(/<img[^>]+src="([^"]+)"[^>]*?(?:alt="([^"]*)")?/g)].map((m) => ({ src: m[1], caption: m[2] || meta.title }));
   pages.push({
     route: `/writing/${meta.slug}`,
@@ -172,7 +173,7 @@ const PRE_STYLE = `<style id="prerender-style">
 
 const headFor = (page) => {
   const url = page.route === '/' ? `${SITE}/` : `${SITE}${page.route}`;
-  const image = page.image || DEFAULT_IMAGE;
+  const image = page.image || CARD;
   const preview = page.previewText || (page.type === 'article' ? page.description : PREVIEW_TEXT);
   const graph = { '@context': 'https://schema.org', '@graph': page.schema || [person, breadcrumbs(page.title.split(' — ')[0], url)] };
   const tags = [
@@ -187,10 +188,10 @@ const headFor = (page) => {
     `<meta property="og:description" content="${esc(preview)}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${esc(image)}">`,
-    image === DEFAULT_IMAGE ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200">' : '',
-    `<meta property="og:image:alt" content="${esc(image === DEFAULT_IMAGE ? `${profile.name} as a kid` : page.title)}">`,
+    image === CARD ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' : '',
+    `<meta property="og:image:alt" content="${esc(image === CARD ? `${profile.name}, above a shelf of books` : page.title)}">`,
     page.published ? `<meta property="article:published_time" content="${esc(page.published)}"><meta property="article:author" content="${SITE}/">` : '',
-    `<meta name="twitter:card" content="${image === DEFAULT_IMAGE ? 'summary' : 'summary_large_image'}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${esc(page.title)}">`,
     `<meta name="twitter:description" content="${esc(preview)}">`,
     `<meta name="twitter:image" content="${esc(image)}">`,
@@ -228,7 +229,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${pages
   .map((page) => {
     const loc = page.route === '/' ? `${SITE}/` : `${SITE}${page.route}`;
-    const images = [...(page.route === '/' ? [{ src: DEFAULT_IMAGE, caption: profile.name }] : []), ...(page.images || [])]
+    const images = [...(page.route === '/' ? [{ src: PORTRAIT, caption: profile.name }] : []), ...(page.images || [])]
       .map((img) => `    <image:image><image:loc>${esc(absolute(img.src))}</image:loc><image:caption>${esc(img.caption)}</image:caption></image:image>`)
       .join('\n');
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${page.lastmod || today}</lastmod>\n    <priority>${page.priority}</priority>\n${images ? `${images}\n` : ''}  </url>`;
