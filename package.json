@@ -20,7 +20,8 @@
     "start": "react-scripts start",
     "prebuild": "node scripts/build-posts-index.js",
     "build": "react-scripts build",
-    "postbuild": "node scripts/prerender.js",
+    "postbuild": "node scripts/prerender.js && node scripts/prerender-tacit.js",
+    "preview": "node scripts/serve-build.js",
     "test": "react-scripts test",
     "write": "node scripts/write.js",
     "eject": "react-scripts eject"

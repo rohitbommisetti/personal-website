@@ -1,0 +1,641 @@
+/* Rohit at Tacit
+   One stylesheet, plain class names. The main site uses CSS modules; this section is prerendered
+   by a script that runs outside webpack, and plain names are the same in both places. It is only
+   ever loaded under /tacit, so nothing here can reach the rest of bommisetti.org. */
+
+@font-face { font-family: 'EB Garamond'; src: url('./fonts/eb-garamond.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'EB Garamond'; src: url('./fonts/eb-garamond-italic.woff2') format('woff2'); font-weight: 400 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('./fonts/schibsted-grotesk.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Pen'; src: url('./fonts/nothing-you-could-do.woff2') format('woff2'); font-display: swap; }
+
+/* ---- Theme ---------------------------------------------------------------------------------- */
+
+:root[data-site='tacit'] {
+  /* A bookish old-style for titles and an open grotesque for everything else, both at one weight. */
+  --serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --pen: 'Pen', 'Bradley Hand', cursive;
+
+  --measure: 620px;
+  --gap: 64px;
+  --margin: 252px;
+  --edge: max(28px, calc((100vw - 936px) / 2));
+  --header: 72px;
+  /* The highlighter: a taxi yellow. It marks words that are on the map.
+     Bone, from Tacit's own site, is for small things. */
+  --marker: #f7c62f;
+  --bone: #dad5d2;
+  --reader: #bfe3b4; /* the reader's own highlighter */
+  --settle: cubic-bezier(0.3, 0.05, 0.15, 1);
+
+  color-scheme: light;
+  background: var(--paper);
+  scroll-padding-top: 104px;
+}
+
+/* Two sets of colours: the page, and the night side the map is drawn on. Everything uses the names. */
+:root[data-site='tacit'], .day {
+  --paper: #f8f5ec;
+  --ink: #1b1e27; /* blue-black */
+  --accent: #2f4391; /* the pen */
+  --graphite: #62636a;
+  --rule: #dedbd0;
+  --pencil: #b3b2ab;
+  --wash: #e6e8f1;
+  --dot: #c4c1b5;
+  --sheet: #fffefa; /* the letter */
+  --concept: color-mix(in srgb, var(--marker) 62%, transparent);
+  --on-concept: var(--ink);
+}
+.night {
+  --paper: #171b27;
+  --ink: #f4f1e6;
+  --accent: var(--bone);
+  --graphite: #a5a8b3;
+  --rule: #323748;
+  --pencil: #5c6276;
+  --wash: #2a2f40;
+  --dot: #3d4357;
+}
+/* Dark mode puts the whole site on the night side, and lifts its cards a little off it. */
+@media screen {
+  :root[data-site='tacit'][data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #171b27;
+    --ink: #f0ede3;
+    --accent: var(--bone);
+    --graphite: #a5a8b3;
+    --rule: #323748;
+    --pencil: #5c6276;
+    --wash: #2a2f40;
+    --dot: #3d4357;
+    --sheet: #20263a;
+    --concept: color-mix(in srgb, var(--marker) 84%, transparent);
+    --on-concept: #1b1e27;
+  }
+  [data-theme='dark'] .day {
+    --sheet: #2a3149; /* a comment, lifted off the panel */
+    --paper: #20263a;
+    --ink: #f0ede3;
+    --accent: var(--bone);
+    --graphite: #abaeb9;
+    --rule: #3a4157;
+    --pencil: #656c82;
+    --wash: #2f364b;
+    --concept: color-mix(in srgb, var(--marker) 84%, transparent);
+    --on-concept: #1b1e27;
+  }
+}
+.day, .night { color: var(--ink); background-color: var(--paper); }
+
+[data-site='tacit'] body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17.5px/1.6 var(--sans); /* a 28px line, exactly */
+  letter-spacing: 0.01em;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+[data-site='tacit'] ::selection { background: var(--marker); color: #1b1e27; }
+:where([data-site='tacit']) :where(h1, h2, h3, p, ul, ol, figure, fieldset, dl) { margin: 0; padding: 0; }
+:where([data-site='tacit']) :where(h1, h2, h3) { font-weight: 400; text-wrap: balance; }
+:where([data-site='tacit']) :where(h1, h2, h3) { font-family: var(--serif); letter-spacing: 0.01em; }
+:where([data-site='tacit']) :where(em) { font: italic 400 1.12em/1 var(--serif); }
+:where([data-site='tacit']) :where(ul, ol) { list-style: none; }
+:where([data-site='tacit']) :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+[data-site='tacit'] :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 1px; }
+[data-site='tacit'] [tabindex='-1']:focus { outline: none; }
+
+:where([data-site='tacit']) :where(a) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.17em;
+}
+:where([data-site='tacit']) :where(a:hover) { color: var(--accent); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr-only.is-status { position: fixed; top: 0; left: 0; margin: 0; }
+.skip { position: fixed; left: 28px; top: -60px; z-index: 20; padding: 6px 12px; background: var(--paper); }
+.skip:focus { top: 8px; }
+
+.facts { font: 400 14px/1.6 var(--sans); color: var(--graphite); }
+.hand { font: 400 17px/1.55 var(--pen); color: var(--accent); }
+
+/* Text that acts like a button, and quieter versions of the same. */
+[data-site='tacit'] .textual { text-align: left; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.17em; }
+[data-site='tacit'] .textual:hover { color: var(--accent); }
+[data-site='tacit'] .quiet { font: 400 14px/1.6 var(--sans); color: var(--accent); }
+[data-site='tacit'] .quiet:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+[data-site='tacit'] .quiet:disabled { color: var(--graphite); cursor: default; text-decoration: none; }
+
+/* ---- Wordmark ------------------------------------------------------------------------------- */
+
+.wordmark { display: block; isolation: isolate; font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; }
+.wordmark-set { position: relative; display: inline-block; }
+.wordmark-word { display: inline-block; }
+.wordmark-line { position: absolute; z-index: -1; left: -0.02em; top: 0.87em; width: calc(100% + 0.05em); height: 0.11em; fill: var(--marker); opacity: 0.6; }
+
+.wordmark.is-large { font-size: 122px; letter-spacing: 0; margin-left: -0.02em; }
+.is-large .wordmark-line { transform-origin: left; animation: swipe 0.8s var(--settle) 0.25s both; }
+@keyframes swipe { from { transform: scaleX(0); } }
+
+/* ---- Header --------------------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: var(--header);
+  padding: 0 44px;
+  font: 400 15.5px/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  view-transition-name: site-header;
+}
+[data-site='tacit'] .site-header.night { background: none; }
+/* On the title page it scrolls away with the page, and comes back once there is text under it. */
+.site-header.on-cover { position: relative; background: none; }
+.site-header.is-read:not(.on-cover) { animation: appear 0.3s ease-out; }
+[data-site='tacit'] .site-header a { text-decoration: none; }
+.header-wordmark { font-size: 25px; padding: 6px 0; transition: opacity 0.25s; }
+.on-cover .header-wordmark { opacity: 0; pointer-events: none; }
+.header-nav { display: flex; gap: 40px; margin-left: auto; }
+.page-nav { display: none; }
+[data-site='tacit'] .page-nav a { text-decoration: none; }
+.mode { display: flex; align-items: baseline; gap: 8px; }
+.mode > span { color: var(--pencil); }
+[data-site='tacit'] .mode a { padding: 2px 5px; margin: 0 -5px; color: var(--graphite); }
+[data-site='tacit'] .mode a:hover { color: var(--ink); }
+[data-site='tacit'] .mode a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; }
+[data-site='tacit'] .theme-toggle { position: relative; display: block; margin-left: -20px; padding: 6px; color: var(--graphite); }
+.theme-toggle::after { content: ''; position: absolute; inset: -8px -6px; }
+.theme-toggle:hover { color: var(--ink) !important; }
+.theme-toggle svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.theme-toggle .theme-half { fill: currentColor; stroke: none; }
+[data-theme='dark'] .theme-toggle svg { transform: scaleX(-1); }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(var(--pencil), var(--pencil)) left / calc(var(--progress, 0) * 100%) 100% no-repeat; }
+.night .progress { display: none; }
+
+/* ---- Read: the column and its margin -------------------------------------------------------- */
+
+.page { position: relative; padding: 0 28px 120px var(--edge); }
+.page > section { position: relative; }
+.prose, .page > section > :not(.margin), .onward, .colophon { max-width: var(--measure); }
+.margin { position: absolute; left: calc(var(--measure) + var(--gap)); width: var(--margin); }
+
+.prose > p + p, .prose > .figure + p, .prose > p + .figure { margin-top: 1.15em; }
+.prose p { text-wrap: pretty; }
+
+/* A word that is also a place on the map. */
+[data-site='tacit'] a.concept { color: var(--on-concept); text-decoration: none; padding: 0.02em 0.09em; margin: 0 -0.05em; border-radius: 0.2em 0.1em 0.25em 0.12em; background: linear-gradient(transparent 14%, var(--concept) 14% 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-site='tacit'] a.concept[draggable='false'] { touch-action: pan-y; -webkit-touch-callout: none; }
+[data-site='tacit'] a.concept:hover { color: #1b1e27; background: linear-gradient(transparent 6%, var(--marker) 6% 94%, transparent 94%); }
+
+.hypothesis { position: relative; }
+.wavy { position: absolute; left: -24px; top: 0.3em; height: calc(100% - 0.6em); color: var(--accent); }
+
+.is-arrival { position: relative; }
+.is-arrival::before { content: ''; position: absolute; left: -24px; top: 0.35em; bottom: 0.35em; width: 2px; background: var(--accent); transform-origin: top; animation: arrive 2.6s var(--settle) both; }
+@keyframes arrive { 0% { transform: scaleY(0); } 20%, 75% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+
+/* Notes live in the margin when there is one, and unfold in the text when there isn't. */
+[data-site='tacit'] .note-ref { position: relative; font: 400 12px/1 var(--sans); color: var(--accent); vertical-align: 0.5em; padding: 0 2px; margin-left: 1px; }
+.with-note { white-space: nowrap; }
+.note { white-space: normal; }
+.note-ref::after { content: ''; position: absolute; inset: -12px -8px; }
+.note { font: 400 14px/1.5 var(--sans); color: var(--graphite); }
+/* Words with a comment on them. Dotted, because yellow is the map's and a plain underline goes somewhere. */
+.commented { cursor: pointer; text-decoration: underline dotted 1.5px var(--accent); text-underline-offset: 0.24em; }
+.commented:hover, .commented[aria-expanded='true'] { background: var(--wash); }
+.comment-box { position: absolute; z-index: 5; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 32px; padding: 18px 22px 20px; background: var(--sheet); border: 1px solid var(--pencil); border-radius: 3px; box-shadow: 0 8px 28px rgb(20 22 32 / 0.14); font: 400 14px/1.5 var(--sans); color: var(--ink); animation: appear 0.15s ease-out; }
+.comment-box:has(.comment-photo) { padding: 12px 12px 10px; }
+.comment-photo > * { display: block; }
+.comment-photo img { width: 100%; height: auto; }
+[data-site='tacit'] .comment-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-top: 8px; }
+.comment-item > * { display: block; }
+[data-site='tacit'] .comment-item a { text-decoration: none; }
+.comment-name { font-weight: 600; }
+.comment-site { color: var(--graphite); text-decoration: underline 1px; text-underline-offset: 0.2em; }
+.comment-item a:hover .comment-site { color: var(--accent); }
+.comment-figure { margin: 8px 0 6px; font-size: 16px; }
+.comment-figure b { font: 400 46px/1 var(--serif); letter-spacing: -0.01em; margin-right: 4px; }
+[data-site='tacit'] .comment-years { display: flex; justify-content: space-between; margin: 10px 0 10px; max-width: 340px; }
+.comment-years b { display: block; font: 400 40px/1 var(--serif); letter-spacing: -0.01em; margin-bottom: 2px; }
+.comment-term { margin: 8px 0 8px; font: 400 34px/1.1 var(--serif); letter-spacing: -0.01em; }
+.comment-about { color: var(--graphite); }
+.note-number { font: 400 12px/1 var(--sans); color: var(--accent); margin-right: 7px; }
+.note a { color: inherit; }
+.page .note { float: right; clear: right; width: var(--margin); margin: 0.2em calc(-1 * (var(--margin) + var(--gap))) 20px 0; }
+.page .note[data-open] { color: var(--ink); }
+
+/* ---- Homepage ------------------------------------------------------------------------------- */
+
+/* A title page. The fern is printed in the dots of the paper, and dissolves back into them: its dots
+   sit on a 6px grid and the paper's on a 24px one, so the two line up at the right edge. The picture
+   is a mask, so it prints in whatever the ink is. */
+.cover { position: relative; box-sizing: border-box; margin-top: calc(-1 * var(--header)); padding: 158px 28px 0 var(--edge); }
+.cover > * { position: relative; }
+.cover-art { position: absolute !important; inset: 0 0 -230px; overflow: hidden; background: radial-gradient(circle at 6px 6px, var(--dot) 0.7px, transparent 1.25px) right 0 top 48px / 24px 24px; -webkit-mask-image: linear-gradient(transparent 20px, #000 90px, #000 70%, transparent); mask-image: linear-gradient(transparent 20px, #000 90px, #000 70%, transparent); }
+.cover-print { position: absolute; top: 48px; right: -144px; width: 960px; aspect-ratio: 960 / 672; background: var(--ink); -webkit-mask: url('./images/fern.png') 0 0 / 100% auto no-repeat; mask: url('./images/fern.png') 0 0 / 100% auto no-repeat; }
+.cover .subtitle { font-size: 21px; line-height: 1.5; margin-top: 30px; max-width: 19em; }
+.ways { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-top: 26px !important; font: 400 16px/1.5 var(--sans); }
+kbd { display: inline-block; margin-left: 5px; padding: 0 6px; border: 1px solid var(--pencil); border-bottom-width: 2px; border-radius: 4px; background: var(--paper); font: 500 12px/18px var(--sans); color: var(--graphite); }
+@media (hover: none) { kbd { display: none; } }
+.cover .facts { margin-top: 26px; }
+
+.intro { padding-top: 62px; }
+.intro .margin { top: -46px; }
+.signature { font-size: 32px !important; margin-top: 0.7em !important; transform: rotate(-3deg); transform-origin: left; }
+
+/* A print, taped in slightly crooked. */
+.polaroid { position: relative; width: 252px; padding: 13px 13px 0; box-sizing: border-box; background: #fffefa; color: #1b1e27; border-radius: 2px; box-shadow: 0 1px 2px rgb(60 50 40 / 18%), 0 14px 30px -12px rgb(60 50 40 / 32%); transform: rotate(2.2deg); }
+.polaroid::before { content: ''; position: absolute; left: 50%; top: -15px; width: 92px; height: 27px; margin-left: -50px; background: color-mix(in srgb, var(--bone) 88%, transparent); clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 2% 100%, 98% 100%, 100% 82%, 97% 60%, 100% 40%, 97% 20%, 99% 0); transform: rotate(-5deg); }
+.polaroid img { display: block; width: 100%; height: auto; }
+.polaroid figcaption { padding: 13px 0 15px; font-size: 15px; line-height: 1.4; text-align: center; color: #3b3a36; }
+.aside { margin-top: 38px !important; font-size: 16px; }
+
+.home .page > section + section { margin-top: 128px; }
+.page > section > h2 { font-size: 46px; line-height: 1.12; margin-bottom: 30px; }
+
+.home .essays { max-width: calc(var(--measure) + var(--gap) + var(--margin)) !important; }
+.essays li { display: grid; grid-template-columns: var(--measure) 1fr; column-gap: var(--gap); align-items: center; padding: 28px 0; border-top: 1px solid var(--rule); }
+.essays li:last-child { border-bottom: 1px solid var(--rule); }
+.essays h3 { font: 400 29px/1.22 var(--serif); margin-bottom: 8px; }
+[data-site='tacit'] .essays h3 a { text-decoration-color: transparent; transition: text-decoration-color 0.2s; }
+[data-site='tacit'] .essays h3 a:hover { text-decoration-color: var(--accent); }
+.essays li p:not(.facts) { color: var(--graphite); }
+.essays .facts { margin-top: 12px; }
+
+/* Pen drawings, with one thing in each picked out in highlighter. */
+.illustration { display: block; }
+.illustration svg { display: block; width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.illustration .marker { fill: var(--marker); stroke: none; }
+.essays .illustration { width: 168px; }
+.illustration .thin { stroke-width: 0.9; }
+
+.project + .project { margin-top: 76px; }
+.project h3 { font: 400 29px/1.22 var(--serif); }
+.project > .facts { margin: 6px 0 20px; }
+
+/* Floated like the notes, so that a note always falls below a photograph and never under it. */
+.photographs { float: right; clear: right; width: var(--margin); margin: 0.4em calc(-1 * (var(--margin) + var(--gap))) 28px 0; }
+.photograph img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.photograph figcaption { font: 400 14px/1.45 var(--sans); color: var(--graphite); margin-top: 10px; }
+
+
+/* A loose sheet, taped into the back. */
+[data-site='tacit'] #why { box-sizing: border-box; max-width: calc(var(--measure) + 112px); margin-left: -56px; padding: 68px 56px 56px; background: var(--sheet); border-radius: 2px; box-shadow: 0 1px 2px rgb(27 30 39 / 14%), 0 22px 44px -22px rgb(27 30 39 / 30%); }
+.letter::before { content: ''; position: absolute; left: 50%; top: -15px; width: 118px; height: 30px; margin-left: -59px; background: color-mix(in srgb, var(--bone) 88%, transparent); clip-path: polygon(0 0, 2% 20%, 0 40%, 2% 60%, 0 80%, 1% 100%, 99% 100%, 100% 82%, 98% 60%, 100% 40%, 98% 20%, 99% 0); transform: rotate(-1.5deg); }
+.contact { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 36px; font: 400 16px/1.5 var(--sans); }
+.colophon { margin-top: 84px; font: 400 14.5px/1.6 var(--sans); color: var(--graphite); }
+.colophon details { margin-top: 10px; }
+.colophon summary { cursor: pointer; width: fit-content; }
+.colophon summary:hover { color: var(--accent); }
+.colophon details p { margin-top: 12px; }
+
+/* The map, folded small. */
+[data-site='tacit'] .miniature { position: fixed; left: 44px; bottom: 30px; display: block; text-decoration: none; color: var(--graphite); }
+.miniature svg { display: block; fill: none; stroke: var(--pencil); stroke-width: 1.4; }
+.miniature .person, .miniature .destination { stroke: var(--ink); stroke-width: 3; }
+.miniature .is-here { stroke: var(--marker); stroke-width: 7; }
+.miniature-name { display: block; font: 400 15px/1.3 var(--pen); color: var(--accent); text-align: center; margin-bottom: 6px; }
+.miniature:hover svg { stroke: var(--graphite); }
+
+/* ---- Essays --------------------------------------------------------------------------------- */
+
+/* The title keeps to the column; the drawing goes in the margin, where a drawing would. */
+.essay { padding-top: 60px; }
+.essay article > header { position: relative; max-width: var(--measure); margin-bottom: 48px; padding-bottom: 26px; border-bottom: 1px solid var(--rule); }
+.back { font: 400 14px/1.6 var(--sans); margin-bottom: 18px !important; }
+[data-site='tacit'] .back a { color: var(--graphite); text-decoration: none; }
+[data-site='tacit'] .back a:hover { color: var(--ink); }
+.essay h1 { font-size: 52px; line-height: 1.08; letter-spacing: 0; }
+.essay .subtitle { font-size: 19.5px; line-height: 1.5; margin-top: 20px; color: var(--graphite); text-wrap: pretty; }
+.essay header .facts { margin-top: 20px; }
+.bookmark { margin-top: 4px !important; }
+.essay header .illustration { position: absolute; left: calc(100% + var(--gap)); top: 44px; width: 232px; }
+.essay h2 { font-size: 30px; line-height: 1.3; margin: 2em 0 0.7em; }
+.legend { font: italic 400 19.5px/1.5 var(--serif); color: var(--graphite); margin-bottom: 1.8em !important; }
+.legend + p { margin-top: 0 !important; }
+.onward { margin-top: 84px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.onward ul { margin-top: 8px; }
+.onward li { margin-top: 6px; font: 400 23px/1.35 var(--serif); }
+
+/* ---- Figures -------------------------------------------------------------------------------- */
+
+.figure { position: relative; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 26px 0 22px; }
+.prose > .figure { margin: 2em 0 !important; }
+.figure-aside { position: absolute; top: 26px; left: calc(100% + var(--gap)); width: 200px; }
+.panel .figure-aside { display: none; }
+.figure > p + p { margin-top: 1em; }
+.figure figcaption { font: 400 14.5px/1.5 var(--sans); color: var(--graphite); margin-top: 16px; }
+
+.review fieldset { border: 0; min-width: 0; }
+.review legend { padding: 0; color: var(--graphite); margin-bottom: 4px; }
+.review label { display: flex; align-items: baseline; gap: 11px; padding: 3px 0; cursor: pointer; width: fit-content; }
+.review label:hover span { color: var(--accent); }
+.review input { appearance: none; -webkit-appearance: none; flex: none; width: 13px; height: 13px; margin: 0; border: 1.4px solid var(--accent); border-radius: 50%; transform: translateY(1px); }
+.review input:checked { background: radial-gradient(var(--accent) 0 3px, transparent 3.7px); }
+.review table { width: 100%; border-collapse: collapse; margin: 20px 0 16px; }
+.review tbody tr { border-top: 1px solid var(--rule); }
+.review tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+.review th[scope='row'] { width: 40px; font: 400 27px/1 var(--serif); text-align: left; vertical-align: middle; }
+.review td { padding: 8px 0 10px; }
+.review-facts { display: block; font: 400 14.5px/1.45 var(--sans); color: var(--graphite); }
+.review-result { font: 400 21px/1 var(--pen); text-align: right; width: 96px; }
+.is-fail { color: var(--graphite); }
+.is-pass { color: var(--accent); }
+.review-verdict strong { font-weight: 600; font-variant-numeric: lining-nums; }
+.tally { display: block; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.tally .is-missed { stroke: var(--accent); stroke-width: 1.3; }
+
+/* ---- The reader's highlighter --------------------------------------------------------------- */
+
+::highlight(reader) { background-color: var(--reader); color: #1b1e27; }
+[data-site='tacit'] .yours mark { background: var(--reader); color: #1b1e27; padding: 0.05em 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.highlighter { position: fixed; z-index: 9; translate: -50% 0; font: 400 15px/1.4 var(--sans); border: 1px solid var(--pencil); border-radius: 3px; white-space: nowrap; animation: appear 0.15s ease-out; }
+[data-site='tacit'] .highlighter > * { display: block; padding: 7px 13px; text-decoration: none; }
+[data-site='tacit'] .highlighter > *:hover { color: var(--accent); }
+[data-site='tacit'] .highlighter.is-add > button { background: linear-gradient(var(--reader), var(--reader)) 13px calc(100% - 7px) / 4.4em 0.5em no-repeat; }
+[data-site='tacit'] .highlighter kbd { font: inherit; color: var(--graphite); margin-left: 6px; }
+.yours { margin: 0 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.panel .yours li { padding: 8px 0 4px; }
+.yours .source { margin-top: 4px; font: 400 14.5px/1.5 var(--sans); color: var(--graphite); }
+.yours .quiet { margin-left: 14px; }
+
+/* ---- Explore -------------------------------------------------------------------------------- */
+
+/* The night side of the same dot-grid page. What you read there is on a card. */
+.explore { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 420px; height: 100vh; height: 100dvh; margin-top: calc(-1 * var(--header)); padding: var(--header) 28px 28px 0; overflow: hidden; background-image: radial-gradient(circle at 6px 6px, var(--dot) 0.7px, transparent 1.3px); background-size: 24px 24px; }
+.desk { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.arrange { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 10px 44px 6px; font: 400 15.5px/1.5 var(--sans); }
+.arrange-views { display: flex; gap: 18px; }
+.arrange-views > span { color: var(--graphite); }
+[data-site='tacit'] .arrange .textual { text-decoration-color: transparent; }
+[data-site='tacit'] .arrange .textual:hover { text-decoration-color: var(--accent); }
+[data-site='tacit'] .arrange .textual[aria-pressed='true'] { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.caption { color: var(--graphite); font-size: 14.5px; }
+.arrange > * { background: var(--paper); }
+.stage-frame { flex: 1; min-height: 0; container: stage / inline-size; overflow: hidden auto; }
+.stage { position: relative; height: 100%; min-height: 520px; }
+.nodes { display: contents; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke-linecap: round; }
+
+/* Positions arrive as --wx/--wy (wide) and --cx/--cy (narrow); the stage's own width decides. */
+[data-site='tacit'] .node {
+  position: absolute;
+  left: calc(var(--wx) * 1%);
+  top: calc(var(--wy) * 1%);
+  translate: -50% -50%;
+  padding: 3px 5px;
+  background: var(--paper);
+  white-space: nowrap;
+  line-height: 1.15;
+  transition: left 0.62s var(--settle), top 0.62s var(--settle), translate 0.62s var(--settle), color 0.25s;
+  transition-delay: calc(var(--i) * 9ms), calc(var(--i) * 9ms), calc(var(--i) * 9ms), 0s;
+}
+.node::after { content: ''; position: absolute; inset: -6px -4px; } /* a kinder target */
+.stage[data-anchor='start'] .node { translate: -5px -50%; }
+
+[data-site='tacit'] .node.is-experience { font: 400 17px/1.15 var(--sans); }
+[data-site='tacit'] .node.is-interest { font: 400 27px/1.15 var(--serif); }
+[data-site='tacit'] .node.is-idea { font: italic 400 23px/1.15 var(--serif); }
+[data-site='tacit'] .node:is(.is-person, .is-destination) { font: 400 46px/1 var(--serif); }
+
+[data-site='tacit'] .node:hover { color: var(--accent); }
+[data-site='tacit'] .has-selection .node { color: var(--graphite); }
+[data-site='tacit'] .has-selection .node.is-near { color: var(--ink); text-decoration: underline dotted 1.5px var(--accent); text-underline-offset: 0.2em; }
+[data-site='tacit'] .has-selection .node.is-on-route { color: var(--ink); }
+[data-site='tacit'] .has-selection .node:hover { color: var(--accent); }
+[data-site='tacit'] .has-selection .node.is-selected { color: #1b1e27; background: var(--marker); border-radius: 0.2em 0.1em 0.25em 0.12em; }
+.visited { position: absolute; left: 100%; top: 50%; translate: -3px -50%; fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.reader-stroke { position: absolute; left: 4px; right: 4px; bottom: -3px; height: 5px; border-radius: 3px 2px 3px 1px; background: var(--reader); }
+[data-site='tacit'] .node { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+[data-site='tacit'] .explore .node.is-joining { color: var(--ink); text-decoration: underline 2px var(--marker); text-underline-offset: 0.2em; }
+
+/* A line drawn by the reader, and the note it finds. */
+.by-hand { stroke: var(--marker); stroke-width: 2.4; stroke-linejoin: round; }
+.by-hand.is-lifted { opacity: 0; transition: opacity 0.35s; }
+.slip { position: absolute; left: 0; top: 0; z-index: 1; width: 220px; margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--paper); pointer-events: none; opacity: 0; }
+.slip[data-placed] { opacity: 1; transition: opacity 0.4s; }
+
+.edge { stroke: transparent; stroke-width: 1; transition: stroke 0.3s; }
+.stage[data-view='connections'] .edge { stroke: var(--pencil); }
+.has-selection .stage[data-view='connections'] .edge { stroke: var(--rule); }
+.has-selection .stage .edge.is-near { stroke: var(--accent); stroke-dasharray: 1 5; stroke-width: 1.3; }
+.stage .edge.is-drawn, .has-selection .stage .edge.is-drawn { stroke: var(--accent); stroke-width: 1.7; stroke-dasharray: 1 1; animation: draw 0.45s var(--settle) calc(var(--i) * 0.32s) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.ruling { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+.ruling[data-shown] { opacity: 1; transition-delay: 0.25s; }
+.ruling i { position: absolute; left: calc(var(--wx) * 1%); top: calc(var(--wy) * 1%); width: calc(var(--ww) * 1%); height: calc(var(--wh) * 1%); min-width: 1px; min-height: 1px; background: var(--rule); }
+.ruling .axis { background: var(--pencil); }
+.ruling .span { background: var(--ink); min-height: 2px; min-width: 2px; }
+.ruling .thread { background: none; border-top: 1.5px dotted var(--pencil); }
+.year { position: absolute; left: calc(var(--wx) * 1%); top: calc(var(--wy) * 1%); padding-top: 9px; font: 400 13px/1 var(--sans); color: var(--graphite); background: var(--paper) content-box; }
+.year.has-tick::before { content: ''; position: absolute; left: 0; top: 0; height: 6px; width: 1px; background: var(--graphite); }
+
+.panel { overflow: hidden auto; padding: 22px 30px 48px; border-radius: 3px; font-size: 16px; line-height: 1.6; overscroll-behavior: contain; }
+.panel h2 { font-size: 35px; line-height: 1.12; }
+.panel .invitation { padding-top: 26px; }
+.invitation p { margin-top: 16px; }
+.invitation ul, .next ul { margin-top: 6px; }
+.panel li { padding: 3px 0; }
+.panel-content { position: relative; animation: appear 0.28s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+[data-site='tacit'] .close { position: absolute; right: 0; top: 0; padding: 4px 0; }
+.panel header { margin: 28px 0 18px; padding-bottom: 14px; border-bottom: 1.5px solid var(--accent); }
+.panel header .facts { margin-top: 4px; }
+.connection { padding: 26px 0 26px; border-bottom: 1px solid var(--rule); }
+.connection h3 { font: 400 16px/1.5 var(--sans); }
+.connection .joined { font-weight: 400; color: var(--graphite); }
+.connection .hand { margin-top: 8px; font-size: 18px; line-height: 1.6; }
+.connection div + div { margin-top: 20px; }
+.connection .route { color: var(--graphite); margin-bottom: 18px; padding-right: 60px; }
+.passage + .passage { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.passage > p + p { margin-top: 0.85em; }
+.passage .hypothesis { padding-left: 20px; }
+.passage .wavy { left: 0; }
+.passage .source { font: 400 14.5px/1.5 var(--sans); color: var(--graphite); }
+.passage .figure { margin-top: 18px; }
+.next { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.next > p { font: 400 14.5px/1.5 var(--sans); color: var(--graphite); }
+
+/* ---- Pulling a word off the page: the map comes up through the paper --------------------------- */
+
+.underlay { position: fixed; left: 0; top: 0; z-index: 11; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; pointer-events: none; opacity: var(--map, 0); }
+[data-site='tacit'].is-pulling :is(body, #root) > :is(main, .site-header, .page-nav, .miniature) { opacity: var(--text, 1); }
+.flyers { position: fixed; inset: 0; z-index: 12; overflow: hidden; pointer-events: none; }
+.flyers > div { position: absolute; left: 0; top: 0; }
+.flyers span { position: absolute; left: 0; top: 0; translate: -50% -50%; white-space: nowrap; }
+.flyers .is-held { z-index: 1; }
+.flyers .is-held span { rotate: -1.5deg; }
+.flyers .hand { position: absolute; top: 26px; translate: -50% 0; white-space: nowrap; margin: 0; padding: 1px 10px; border-radius: 2px; font-size: 16px; color: #f4f1e6; background: #171b27; transition: opacity 0.15s; }
+[data-site='tacit'].is-pulling :is(.explore, .site-header, .explore *) { animation-duration: 0s; animation-delay: 0s; transition: none; }
+[data-site='tacit'].is-dragging, [data-site='tacit'].is-dragging * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+
+/* ---- The crossing: words travel, everything else dissolves ----------------------------------- */
+
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.3, 0.05, 0.15, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+::view-transition-group(site-header) { z-index: 5; }
+/* A phrase and its place on the map may differ in length. Keep both in proportion as they cross. */
+::view-transition-old(*.word), ::view-transition-new(*.word) { width: auto; height: 100%; left: 50%; translate: -50%; animation-duration: 0.26s; }
+[data-site='tacit'].is-crossing .node { background: none; }
+/* The lines are drawn once the words have arrived. */
+.ink { view-transition-name: ink; }
+::view-transition-old(ink) { animation-duration: 0.12s; }
+::view-transition-new(ink) { animation-delay: 0.36s; animation-duration: 0.22s; animation-fill-mode: both; }
+
+/* ---- Less room ------------------------------------------------------------------------------- */
+
+@media (max-width: 1295px) {
+  .miniature { display: none !important; }
+  .wordmark.is-large { font-size: 112px; }
+  .cover-print { right: -200px; }
+}
+@media (max-height: 640px) {
+  .miniature { display: none !important; }
+}
+
+@media (max-width: 1079px) {
+  :root[data-site='tacit'] { --edge: max(28px, calc((100vw - var(--measure)) / 2)); }
+  .page { padding-right: var(--edge); }
+  .margin { position: static; width: auto; }
+
+  .page .note { float: none; display: none; width: auto; margin: 0; }
+  .page .note[data-open] { display: block; margin: 10px 0 12px; padding-left: 16px; border-left: 1px solid var(--accent); color: var(--graphite); }
+
+  .figure-aside { position: static; display: block; width: auto; margin-bottom: 14px; }
+
+  /* The print moves below the words, half the size, with the photograph taped over it. */
+  .cover-art { inset-block-end: -356px; background-position: right 0 bottom 0; -webkit-mask-image: linear-gradient(transparent 20px, #000 130px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(transparent 20px, #000 130px, #000 calc(100% - 110px), transparent); }
+  .cover-print { top: auto; bottom: 0; right: -24px; width: 480px; }
+  .intro { padding-top: 84px; }
+  .portrait { margin-bottom: 48px; }
+  .polaroid { flex: none; }
+  .essays li { grid-template-columns: 1fr 168px; column-gap: 32px; }
+  .illustrated { display: flex; flex-direction: column; }
+  .photographs { order: 1; float: none; width: 100%; max-width: 420px; margin: 40px 0 0; }
+  .essay .photographs { margin: 0 0 32px; }
+  [data-site='tacit'] #why { margin-inline: -28px; padding-inline: 28px; }
+  .essay header .illustration { position: static; margin-top: 26px; width: 150px; }
+  .explore { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+
+/* The Explore panel's notes always unfold in place. */
+.panel .note { display: none; }
+.panel .note[data-open] { display: block; margin: 8px 0 10px; padding-left: 14px; border-left: 1px solid var(--accent); }
+
+@container stage (max-width: 760px) {
+  .slip { display: none; } /* no room; the panel has it */
+  .stage { min-height: 660px; }
+  [data-site='tacit'] .node { left: calc(var(--cx) * 1%); top: calc(var(--cy) * 1%); padding: 2px 3px; }
+  [data-site='tacit'] .node.is-experience { font-size: 15.5px; }
+  [data-site='tacit'] .node.is-interest { font-size: 20px; }
+  [data-site='tacit'] .node.is-idea { font-size: 18px; }
+  [data-site='tacit'] .node:is(.is-person, .is-destination) { font-size: 32px; }
+  .ruling i { left: calc(var(--cx) * 1%); top: calc(var(--cy) * 1%); width: calc(var(--cw) * 1%); height: calc(var(--ch) * 1%); }
+  .ruling .thread { display: none; }
+  .year { left: calc(var(--cx) * 1%); top: calc(var(--cy) * 1%); padding: 0; font-size: 12px; }
+  .year:not(.has-tick) { width: 40px; }
+  .year.has-tick::before { display: none; }
+}
+
+@media (max-width: 760px) {
+  :root[data-site='tacit'] { --edge: 22px; --header: 60px; }
+  [data-site='tacit'] body { font-size: 17px; }
+  .site-header { padding: 0 22px; }
+  .header-wordmark { font-size: 22px; }
+  /* The sections move into the page itself; the bar keeps the name and the switch. */
+  .site-header .header-nav { display: none; }
+  .page-nav { display: flex; gap: 24px; padding: 4px 22px 0; font: 400 15.5px/1.5 var(--sans); }
+  .mode { margin-left: auto; }
+  [data-site='tacit'] .mode a { padding: 8px 5px; }
+  .back { display: none; }
+  .page { padding-bottom: 72px; }
+  .essay { padding-top: 36px; }
+
+  .wordmark.is-large { font-size: min(16.6vw, 112px); }
+  .cover { padding-top: 96px; padding-right: 22px; }
+  .cover-art { inset-block-end: -372px; }
+  .cover-print { right: -96px; }
+  .site-header { gap: 26px; }
+  kbd { display: none; }
+  .cover .subtitle { font-size: 19px; margin-top: 20px; }
+  .cover .facts { font-size: 13px; }
+  .polaroid { margin: 0 auto; }
+  .aside { margin-top: 34px !important; }
+  .intro { padding-top: 176px; }
+  .home .page > section + section { margin-top: 88px; }
+  .page > section > h2 { font-size: 36px; margin-bottom: 24px; }
+  .essays li { display: block; padding: 24px 0 26px; }
+  .essays .illustration { display: none; }
+  .essays h3, .project h3, .essay h2 { font-size: 26px; }
+  .essay h1 { font-size: 39px; }
+  .essay .subtitle { font-size: 18px; }
+  [data-site='tacit'] #why { margin-inline: -12px; padding: 48px 20px 36px; }
+  .wavy, .is-arrival::before { left: -15px; }
+  .tally { width: 100%; max-width: 160px; }
+  .review-result { width: 62px; font-size: 18px; }
+
+  .explore { display: block; position: relative; padding-right: 0; padding-bottom: 0; }
+  .desk { height: 100%; }
+  .arrange { padding: 6px 16px 6px; }
+  .arrange-views { gap: 14px; }
+  .caption { font-size: 14px; line-height: 1.4; }
+  .has-selection .stage-frame { scroll-padding-bottom: 50%; }
+  .has-selection .stage { margin-bottom: 52vh; }
+  .panel { padding: 0 20px 40px; }
+  .panel:not([data-open]) { display: none; }
+  .panel[data-open] { position: absolute; inset: auto 0 0; height: 50%; border-radius: 3px 3px 0 0; animation: rise 0.3s var(--settle); }
+  @keyframes rise { from { transform: translateY(40%); opacity: 0; } }
+  [data-site='tacit'] .close { padding: 14px 0; }
+  .connection { padding-top: 20px; }
+  .panel header { margin-top: 18px; }
+  .connection h3 { padding-right: 70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site='tacit'] *, [data-site='tacit'] *::before, [data-site='tacit'] *::after { transition: none !important; animation: none !important; }
+  .is-arrival::before { opacity: 1; }
+}
+
+/* ---- Paper ----------------------------------------------------------------------------------- */
+
+@media print {
+  @page { margin: 22mm 20mm; }
+  :root[data-site='tacit'], [data-site='tacit'] body { background: none; }
+  [data-site='tacit'] body { font-size: 11pt; line-height: 1.45; }
+  .site-header, .page-nav, .comment-box, .highlighter, .theme-toggle, .ways, .cover-art, .portrait .aside, .figure-aside, .miniature, .onward, .back, .bookmark, .contact, .quiet, .colophon details, .skip { display: none !important; }
+  .page { padding: 0 0 0 8mm; }
+  .cover { margin: 0; padding: 0; }
+  .wordmark.is-large { font-size: 64pt; }
+  .wordmark-line, a.concept { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .polaroid::before, .letter::before { display: none; }
+  .is-large .wordmark-line { animation: none; }
+  .intro { padding-top: 12mm; }
+  .portrait { margin-bottom: 8mm; }
+  .polaroid { box-shadow: none; border: 1px solid #dcdbd1; transform: none; }
+  [data-site='tacit'] #why { margin: 0; padding: 0; background: none; box-shadow: none; }
+  .margin { position: static; }
+  .essay h1 { font-size: 26pt; }
+  .essay .illustration, .essays .illustration { display: none !important; }
+  .page .note { float: none; display: inline; font-size: 9pt; width: auto; margin: 0; }
+  .page .note::before { content: ' ['; }
+  .page .note::after { content: ']'; }
+  .note-ref, .note-number { display: none; }
+  .commented { text-decoration: none; }
+  .figure, .hypothesis, h2, h3 { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
