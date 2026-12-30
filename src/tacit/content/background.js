@@ -11,8 +11,6 @@ export const background = {
 
 {#institutions} Startups interest me for a related reason. A handful of people take on something that would ordinarily require an institution, before anyone has settled whose job is whose. I started a community for founders in college to be near more of it, and I'm still fascinated by what happens to [[organizations]] when a new technology arrives: [who changes first, and what gets left behind](comment:boundaries).
 
-{#cultures} I grew up between two cultures, which is good training for working between scientists and everybody else.
-
 {#notebooks} I read a lot, biographies especially, and I [[writing|write]] to find out what I think. Much of that happens in paper notebooks, and I will admit to caring about the paper. This website is partly an attempt to make some software that feels like one. When I'm doing neither, I'm probably on a trail or in the ocean.
 `,
 };

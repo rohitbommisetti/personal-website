@@ -250,7 +250,6 @@
 .ways { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-top: 26px !important; font: 400 16px/1.5 var(--sans); }
 kbd { display: inline-block; margin-left: 5px; padding: 0 6px; border: 1px solid var(--pencil); border-bottom-width: 2px; border-radius: 4px; background: var(--paper); font: 500 12px/18px var(--sans); color: var(--graphite); }
 @media (hover: none) { kbd { display: none; } }
-.cover .facts { margin-top: 26px; }
 
 .intro { padding-top: 62px; }
 .intro .margin { top: -46px; }
@@ -573,7 +572,6 @@ kbd { display: inline-block; margin-left: 5px; padding: 0 6px; border: 1px solid
   .site-header { gap: 26px; }
   kbd { display: none; }
   .cover .subtitle { font-size: 19px; margin-top: 20px; }
-  .cover .facts { font-size: 13px; }
   .polaroid { margin: 0 auto; }
   .aside { margin-top: 34px !important; }
   .intro { padding-top: 176px; }

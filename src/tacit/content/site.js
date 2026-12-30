@@ -13,7 +13,6 @@ export const site = {
   title: 'Rohit at Tacit',
   subtitle: 'On intelligence, organizations, and finding my way back to building things.',
   author: 'Rohit Bommisetti',
-  aside: 'Rohit and Tacit: five letters, two syllables, same ending. I rest my case.',
   description:
     'A personal publication by Rohit Bommisetti on artificial intelligence, the life sciences, and how people organize themselves to build difficult things.',
 };
@@ -32,7 +31,7 @@ export const intro = {
 
 {#summer} In the summer of 2019, I traveled across [[india|India]] teaching [[ai|artificial intelligence]] [alongside Stanford graduate students](comment:india). I was seventeen, a few weeks out of high school, and having an unreasonable amount of fun.
 
-{#since} I've been following that summer ever since: into [[moshi|oncology research]], a [[colab|community of student founders]] I helped start, and a company where I built software with [[mindmaze|neuroscientists]]. Today I lead AI at [[renovus|Renovus]], a private equity firm that invests in what people know. I'm doing that work from inside a traditional firm, with the companies it already owns and the habits it already has.
+{#since} I've been following that summer ever since: into [[moshi|oncology research]], a [[colab|community of student founders]] I helped start, and a company where I built software with [[mindmaze|neuroscientists]]. Today I lead AI at [[renovus|Renovus]], a private equity firm that invests in what people know.
 
 {#interests} Three interests run through all of it: artificial intelligence, the [[life-sciences|life sciences]], and how a small number of people [[organizations|organize themselves]] to build something difficult.
 

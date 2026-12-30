@@ -136,7 +136,7 @@ test('a word pulled far enough lands on the map, and one let go early stays wher
 });
 
 test('what a reader highlights is listed on the map, and can be removed there', () => {
-  act(() => changeMarks(() => [{ block: 'background#cultures', start: 0, end: 9, text: 'I grew up' }, { block: 'gone#gone', start: 0, end: 3, text: 'Old' }]));
+  act(() => changeMarks(() => [{ block: 'background#notebooks', start: 0, end: 12, text: 'I read a lot' }, { block: 'gone#gone', start: 0, end: 3, text: 'Old' }]));
   open('/tacit/explore?concept=rohit');
   const yours = within(screen.getByRole('region', { name: 'Your highlights' }));
   expect(yours.getByText('I grew up')).toBeInTheDocument();

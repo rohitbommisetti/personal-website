@@ -9,7 +9,7 @@
 // The first passage is where Read mode scrolls to when you come back from the map.
 
 const concepts = [
-  { id: 'rohit', kind: 'person', label: 'Rohit', passages: ['intro#hello', 'intro#interests', 'background#cultures'] },
+  { id: 'rohit', kind: 'person', label: 'Rohit', passages: ['intro#hello', 'intro#interests', 'background#notebooks'] },
   { id: 'india', kind: 'experience', label: 'India', passages: ['background#india', 'intro#summer'] },
   { id: 'inspirit', kind: 'experience', label: 'Inspirit AI', passages: ['background#india'] },
   { id: 'ai', kind: 'interest', label: 'Artificial intelligence', passages: ['intro#summer', 'intro#since'] },
