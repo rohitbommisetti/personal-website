@@ -12,6 +12,9 @@ const books = [
   { title: 'When Breath Becomes Air', author: 'Paul Kalanithi', cover: 'when-breath-becomes-air', shape: 301 / 500 },
   { title: 'Poor Economics', author: 'Abhijit V. Banerjee & Esther Duflo', cover: 'poor-economics', shape: 326 / 500 },
   { title: 'Make Something Wonderful', author: 'Steve Jobs', cover: 'make-something-wonderful', shape: 295 / 500 },
+  { title: 'The Creative Act', author: 'Rick Rubin', cover: 'creative-act', shape: 330 / 500 },
+  { title: 'The Rise of Theodore Roosevelt', author: 'Edmund Morris', cover: 'rise-of-theodore-roosevelt', shape: 299 / 475 },
+  { title: 'Discourses and Selected Writings', author: 'Epictetus', cover: 'epictetus-discourses', shape: 325 / 500 },
 ];
 
 export default books;

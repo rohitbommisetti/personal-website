@@ -199,6 +199,9 @@ section > .posts { margin-top: 0; }
   .page { padding-bottom: 64px; }
   .inner { padding-top: 32px; }
   .prose { font-size: 1.25rem; }
+  /* With a cover showing, the rest are too thin for full-size titles. */
+  .shelf:has([data-open]) .spine { --w: 1 !important; }
+  .shelf:has([data-open]) .spine > span { font-size: 0.625rem; }
   .books li { flex-direction: column; }
   .author { text-align: start; font: var(--small); }
 }

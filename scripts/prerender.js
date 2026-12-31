@@ -13,7 +13,7 @@ const SITE = 'https://bommisetti.org';
 const BUILD = path.join(lib.ROOT, 'build');
 const SRC_DATA = path.join(lib.ROOT, 'src', 'data');
 const PORTRAIT = `${SITE}/og-image.jpg?v=1`; // who this is, for search engines
-const CARD = `${SITE}/card.png?v=2`; // what a shared link shows; drawn by draw-cards.js
+const CARD = `${SITE}/card.png?v=3`; // what a shared link shows; drawn by draw-cards.js
 const PREVIEW_TEXT = 'Renovus Capital'; // what link previews show under the title
 
 // The data files are ES modules; load them without a bundler.
