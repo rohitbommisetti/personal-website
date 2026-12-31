@@ -1,25 +1,17 @@
-// TODO: starter list — replace with your own shelf.
-export const lastUpdated = '12/20/2026';
+export const lastUpdated = '12/31/2026';
 
+// `cover` is a file in public/images/books, and `shape` is its width over its height.
 const books = [
-  { title: 'The Power Broker', author: 'Robert A. Caro' },
-  { title: 'Titan', author: 'Ron Chernow' },
-  { title: 'The Snowball', author: 'Alice Schroeder' },
-  { title: 'Grant', author: 'Ron Chernow' },
-  { title: 'The Wright Brothers', author: 'David McCullough' },
-  { title: 'Team of Rivals', author: 'Doris Kearns Goodwin' },
-  { title: 'Gandhi Before India', author: 'Ramachandra Guha' },
-  { title: 'The Man Who Solved the Market', author: 'Gregory Zuckerman' },
-  { title: 'Freedom’s Forge', author: 'Arthur Herman' },
-  { title: 'The Idea Factory', author: 'Jon Gertner' },
-  { title: 'Code Girls', author: 'Liza Mundy' },
-  { title: 'The Rise and Fall of American Growth', author: 'Robert J. Gordon' },
-  { title: 'Abundance', author: 'Ezra Klein & Derek Thompson' },
-  { title: 'Breakneck', author: 'Dan Wang' },
-  { title: 'Poor Economics', author: 'Abhijit V. Banerjee & Esther Duflo' },
-  { title: 'Into Thin Air', author: 'Jon Krakauer' },
-  { title: 'Barbarian Days', author: 'William Finnegan' },
-  { title: 'When Breath Becomes Air', author: 'Paul Kalanithi' },
+  { title: 'Thinking in Systems: A Primer', author: 'Donella H. Meadows', cover: 'thinking-in-systems', shape: 332 / 500 },
+  { title: 'The Design of Everyday Things', author: 'Don Norman', cover: 'design-of-everyday-things', shape: 330 / 500 },
+  { title: 'Siddhartha', author: 'Hermann Hesse', cover: 'siddhartha', shape: 321 / 500 },
+  { title: 'Waking, Dreaming, Being', author: 'Evan Thompson', cover: 'waking-dreaming-being', shape: 331 / 500 },
+  { title: 'High Growth Handbook', author: 'Elad Gil', cover: 'high-growth-handbook', shape: 338 / 500 },
+  { title: 'Gödel, Escher, Bach', author: 'Douglas R. Hofstadter', cover: 'godel-escher-bach', shape: 329 / 500 },
+  { title: 'The Emperor of All Maladies', author: 'Siddhartha Mukherjee', cover: 'emperor-of-all-maladies', shape: 328 / 500 },
+  { title: 'When Breath Becomes Air', author: 'Paul Kalanithi', cover: 'when-breath-becomes-air', shape: 301 / 500 },
+  { title: 'Poor Economics', author: 'Abhijit V. Banerjee & Esther Duflo', cover: 'poor-economics', shape: 326 / 500 },
+  { title: 'Make Something Wonderful', author: 'Steve Jobs', cover: 'make-something-wonderful', shape: 295 / 500 },
 ];
 
 export default books;

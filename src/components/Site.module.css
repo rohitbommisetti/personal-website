@@ -34,10 +34,10 @@
 .when, .place, .quiet { font: var(--small); color: var(--dim); }
 
 /* A link in the text: a line of highlighter that fills in under the pointer. */
-.bio a, .prose a, .elsewhere a, .postTitle { text-decoration: underline 3px var(--marker); text-underline-offset: 0.2em; text-decoration-skip-ink: none; border-radius: 3px; transition: background-color 0.15s ease; }
+.bio a, .prose a, .elsewhere a, .postTitle, .bookTitle span { text-decoration: underline 3px var(--marker); text-underline-offset: 0.2em; text-decoration-skip-ink: none; border-radius: 3px; transition: background-color 0.15s ease; }
 @media (hover: hover) {
   .site :is(.bio, .prose, .elsewhere) a:hover { background: color-mix(in srgb, var(--marker) 34%, transparent); text-decoration-color: var(--marker); }
-  .post:hover .postTitle { background: color-mix(in srgb, var(--marker) 34%, transparent); }
+  :is(.post:hover .postTitle, .books li:hover .bookTitle span) { background: color-mix(in srgb, var(--marker) 34%, transparent); }
 }
 
 /* ---- Header ---- */
@@ -115,15 +115,22 @@ section > .posts { margin-top: 0; }
 .spine[data-cloth='ochre'] { --cloth: #c99a3f; --foil: #2a2113; }
 .spine[data-cloth='ink'] { --cloth: #23242a; --foil: #dcdad2; }
 [data-theme='dark'] .spine[data-cloth='ink'] { --cloth: #3a3d47; }
-.spine[data-active] { translate: 0 -10px; }
+.spine[data-active]:not([data-open]) { translate: 0 -10px; }
+/* A book turned face out. The others squeeze up to make room. */
+.shelfStage .spine { cursor: pointer; overflow: hidden; transition: translate 0.2s var(--ease-out), flex 0.35s var(--ease-in-out), height 0.35s var(--ease-in-out); }
+.spine img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.2s ease; }
+.spine[data-open] { flex: 0 0 var(--face); }
+.spine[data-open] img { opacity: 1; }
 @media (hover: hover) { .shelfLink .spine:hover { translate: 0 -10px; } }
 .site .shelfLink { display: block; text-decoration: none; }
 .shelfNote { display: block; margin-top: 14px; font: var(--small); color: var(--dim); }
 
-.inner > .shelf { margin-top: 28px; }
+.shelfStage { margin-top: 28px; scroll-margin-top: calc(var(--bar) + 12px); }
 .books { margin: 40px -12px 40px !important; }
-.books li { display: flex; justify-content: space-between; gap: 2px 24px; padding: 7px 12px; border-radius: 10px; }
+.books li { position: relative; display: flex; justify-content: space-between; gap: 2px 24px; padding: 7px 12px; border-radius: 10px; }
 .books li[data-active] { background: var(--wash); }
+.bookTitle { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.bookTitle::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
 .author { color: var(--dim); text-align: end; }
 
 /* ---- A post ---- */
@@ -192,9 +199,6 @@ section > .posts { margin-top: 0; }
   .page { padding-bottom: 64px; }
   .inner { padding-top: 32px; }
   .prose { font-size: 1.25rem; }
-  /* Two shelves, so the titles stay readable. */
-  .shelf { flex-wrap: wrap; border-bottom: 0; row-gap: 0; padding: 0; }
-  .spine { flex-basis: 9%; margin-top: 16px; border-bottom: 5px solid var(--line); height: calc(var(--h) + 5px); box-sizing: border-box; }
   .books li { flex-direction: column; }
   .author { text-align: start; font: var(--small); }
 }
